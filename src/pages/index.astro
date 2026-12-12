@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FondoAurora from "../components/FondoAurora.astro";
+import Hero from "../components/Hero.astro";
+import Cifras from "../components/Cifras.astro";
+import Arquitectura from "../components/Arquitectura.astro";
+import EscenaFrontera from "../components/EscenaFrontera.astro";
+import CicloMigracion from "../components/CicloMigracion.astro";
+import BloqueCapacidad from "../components/BloqueCapacidad.astro";
+import SeccionCine from "../components/SeccionCine.astro";
+import ComparativaTabs from "../components/ComparativaTabs.tsx";
+import CuposFundadores from "../components/CuposFundadores.astro";
+import {
+  IA_OPERATIVA,
+  FACTURACION,
+  OMNICANAL,
+  CORREO_CORPORATIVO,
+  CONECTIVIDAD,
+  SEGURIDAD,
+} from "../data/capacidades";
+---
+
+<BaseLayout
+  titulo="Next-IA · Plataforma de operación para PyMEs (Powered by Hefesto)"
+  descripcion="Next-IA es la plataforma de operación para PyMEs: backoffice, automatización con aprobación humana, facturación y datos sobre una arquitectura políglota de Hefesto. 15 cupos fundadores con acceso anticipado."
+>
+  {/* Fondo de página (aurora, grano y manchas): una sola vez, decorativo. */}
+  <FondoAurora />
+  <Hero />
+  <Cifras />
+  <Arquitectura />
+  <EscenaFrontera />
+  <CicloMigracion />
+  <BloqueCapacidad bloque={IA_OPERATIVA} />
+  <BloqueCapacidad bloque={FACTURACION} />
+  <BloqueCapacidad bloque={OMNICANAL} />
+  <BloqueCapacidad bloque={CORREO_CORPORATIVO} />
+  <SeccionCine />
+  <BloqueCapacidad bloque={CONECTIVIDAD} />
+  <BloqueCapacidad bloque={SEGURIDAD} />
+
+  <section id="comparativa" class="relative border-b border-hf-border bg-hf-bg">
+    <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+      <div class="max-w-3xl">
+        <p class="text-[12px] font-bold tracking-[0.16em] text-hf-ia uppercase" data-reveal>
+          Antes vs. Después
+        </p>
+        <h2
+          class="mt-3 text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold tracking-[-0.02em] text-hf-text"
+          data-reveal
+        >
+          Qué cambia, y cómo lo comprobamos
+        </h2>
+        <p class="mt-4 text-[15.5px] leading-relaxed text-hf-muted" data-reveal>
+          La comparación se hace en dos etapas y con la misma vara: en el Audit,
+          contra el estado actual; en el Transform, contra la línea base que
+          quedó registrada en el Intake.
+        </p>
+      </div>
+
+      <div class="mt-10" data-reveal>
+        <ComparativaTabs client:visible />
+      </div>
+    </div>
+  </section>
+
+  <CuposFundadores />
+</BaseLayout>

@@ -1,0 +1,474 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Fuentes autoalojadas (fontsource). Cero peticiones a terceros: el .woff2 se sirve
+   desde este mismo dominio. `swap` evita texto invisible; ver README §Rendimiento.
+   Inter para el cuerpo, Plus Jakarta Sans para los títulos y JetBrains Mono para
+   el código y los sellos técnicos (brand kit oficial de Next-IA). */
+@source "../../src/**/*.{astro,ts,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+   TOKENS — Next-IA (Powered by Hefesto)
+   BRAND KIT OFICIAL. Los valores de abajo son los del kit: fondo pizarra
+   (#0E1629), superficies de la misma familia, acento naranja de energía
+   (#F97316) y cian de precisión (#06B6D4).
+
+   Los componentes no llevan colores literales, llevan tokens `--hf-*`: aquí
+   se cambia el VALOR de cada token y se le agregan los alias del brand kit
+   (`--bg-canvas`, `--brand-orange`…), que apuntan al mismo valor. Ningún
+   nombre `--hf-*` cambia, así que los componentes que los usan siguen
+   funcionando.
+
+   Todos los valores salen medidos en `npm run contrast` (`docs/CONTRASTE.md`).
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  --hf-bg: #0e1629;
+  --hf-surface: #162038;
+  --hf-surface-2: #1f2d4d;
+  --hf-surface-3: #26355a;
+  --hf-text: #f8fafc;
+  --hf-muted: #94a3b8;
+
+  /* Bordes: el sutil es translúcido, el de acento es cian y el de control es
+     sólido para poder cumplir 3:1 contra el fondo y contra la tarjeta. */
+  --hf-border: rgba(148, 163, 184, 0.16);
+  --hf-border-2: rgba(6, 182, 212, 0.45);
+  --hf-border-3: #64748b; /* 3,79:1 contra el fondo y 3,40:1 contra la tarjeta */
+
+  --hf-accent: #f97316; /* energía: la acción */
+  --hf-accent-strong: #ea580c; /* hover oficial */
+  --hf-on-accent: #0e1629; /* 6,43:1 sobre el naranja (el blanco da 2,80:1) */
+  --hf-ia: #06b6d4; /* IA / precisión: lo técnico */
+  --hf-ia-strong: #22d3ee;
+
+  /* Estados. El rojo oficial del kit da 4,30:1 sobre la tarjeta, así que el
+     TEXTO de error va con el rojo claro: 8,53:1 sobre la tarjeta. */
+  --hf-success: #10b981;
+  --hf-warning: #f59e0b;
+  --hf-danger: #ef4444;
+  --hf-destructive: var(--hf-danger);
+  --hf-danger-text: #fca5a5;
+
+  /* Alias del brand kit oficial: mismo valor, otro nombre. */
+  --bg-canvas: var(--hf-bg);
+  --bg-surface: var(--hf-surface);
+  --bg-surface-elevated: var(--hf-surface-2);
+  --border-subtle: var(--hf-border);
+  --border-accent-cyan: var(--hf-border-2);
+  --brand-orange: var(--hf-accent);
+  --brand-orange-hover: var(--hf-accent-strong);
+  --brand-cyan: var(--hf-ia);
+  --text-primary: var(--hf-text);
+  --text-secondary: var(--hf-muted);
+  --status-success: var(--hf-success);
+  --status-warning: var(--hf-warning);
+  --status-error: var(--hf-danger);
+
+  /* Escala de marca derivada. Sirve para SUPERFICIES y ACENTOS, no para
+     texto: los tonos claros cambian el contraste y el texto no se toca.
+     El 500 de cada escala es el token de base (energía y precisión). */
+  --hf-accent-100: #ffedd5;
+  --hf-accent-300: #fdba74;
+  --hf-accent-500: #f97316;
+  --hf-accent-700: #c2410c;
+  --hf-accent-900: #7c2d12;
+
+  --hf-ia-100: #cffafe;
+  --hf-ia-300: #67e8f9;
+  --hf-ia-500: #06b6d4;
+  --hf-ia-700: #0e7490;
+  --hf-ia-900: #164e63;
+
+  /* Gradientes de marca: de la energía (naranja) y de la precisión (cian). */
+  --hf-grad-accent: linear-gradient(
+    135deg,
+    var(--hf-accent-300) 0%,
+    var(--hf-accent-500) 45%,
+    var(--hf-accent-700) 100%
+  );
+  --hf-grad-ia: linear-gradient(
+    135deg,
+    var(--hf-ia-300) 0%,
+    var(--hf-ia-500) 45%,
+    var(--hf-ia-700) 100%
+  );
+
+  --hf-focus: #f8fafc; /* 17,22:1 contra el fondo: el foco nunca se pierde */
+  --hf-ring: 0 0 0 4px rgb(6 182 212 / 0.35);
+
+  --hf-radius-sm: 8px;
+  --hf-radius: 12px;
+  --hf-radius-lg: 16px;
+  --hf-radius-xl: 22px;
+
+  /* Movimiento: el token baja solo. Un componente que respeta el token respeta
+     la preferencia, sin escribir una media query por componente. */
+  --hf-dur: 160ms;
+  --hf-dur-slow: 600ms;
+  --hf-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Tipografía del brand kit: Inter para el cuerpo, Plus Jakarta Sans para
+     los títulos y JetBrains Mono para el código y los sellos técnicos. */
+  --hf-font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --hf-font-heading: "Plus Jakarta Sans Variable", var(--hf-font-sans);
+  --hf-font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular,
+    "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hf-dur: 0ms;
+    --hf-dur-slow: 0ms;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--hf-font-sans);
+  --font-heading: var(--hf-font-heading);
+  --font-mono: var(--hf-font-mono);
+
+  --color-hf-bg: var(--hf-bg);
+  --color-hf-surface: var(--hf-surface);
+  --color-hf-surface-2: var(--hf-surface-2);
+  --color-hf-surface-3: var(--hf-surface-3);
+  --color-hf-text: var(--hf-text);
+  --color-hf-muted: var(--hf-muted);
+  --color-hf-border: var(--hf-border);
+  --color-hf-border-2: var(--hf-border-2);
+  --color-hf-border-3: var(--hf-border-3);
+  --color-hf-accent: var(--hf-accent);
+  --color-hf-accent-strong: var(--hf-accent-strong);
+  --color-hf-on-accent: var(--hf-on-accent);
+  --color-hf-ia: var(--hf-ia);
+  --color-hf-ia-strong: var(--hf-ia-strong);
+  --color-hf-success: var(--hf-success);
+  --color-hf-warning: var(--hf-warning);
+  --color-hf-danger: var(--hf-danger);
+  --color-hf-destructive: var(--hf-destructive);
+  --color-hf-danger-text: var(--hf-danger-text);
+
+  /* Escala de marca: superficies y acentos (nunca texto). */
+  --color-hf-accent-100: var(--hf-accent-100);
+  --color-hf-accent-300: var(--hf-accent-300);
+  --color-hf-accent-500: var(--hf-accent-500);
+  --color-hf-accent-700: var(--hf-accent-700);
+  --color-hf-accent-900: var(--hf-accent-900);
+  --color-hf-ia-100: var(--hf-ia-100);
+  --color-hf-ia-300: var(--hf-ia-300);
+  --color-hf-ia-500: var(--hf-ia-500);
+  --color-hf-ia-700: var(--hf-ia-700);
+  --color-hf-ia-900: var(--hf-ia-900);
+
+  /* Gradientes. Tailwind 4 no tiene namespace `--gradient-*`: el puente real
+     es la variable CSS, que se aplica con `bg-linear-(--hf-grad-accent)`.
+     Con la escala de arriba, el camino de Tailwind es
+     `bg-linear-to-r from-hf-accent-300 to-hf-accent-700`. */
+  --gradient-hf-accent: var(--hf-grad-accent);
+  --gradient-hf-ia: var(--hf-grad-ia);
+
+  --color-background: var(--hf-bg);
+  --color-foreground: var(--hf-text);
+  --color-card: var(--hf-surface);
+  --color-card-foreground: var(--hf-text);
+  --color-popover: var(--hf-surface);
+  --color-popover-foreground: var(--hf-text);
+  --color-primary: var(--hf-accent);
+  --color-primary-foreground: var(--hf-on-accent);
+  --color-secondary: var(--hf-surface-2);
+  --color-secondary-foreground: var(--hf-text);
+  --color-muted: var(--hf-surface-2);
+  --color-muted-foreground: var(--hf-muted);
+  --color-accent: var(--hf-surface-3);
+  --color-accent-foreground: var(--hf-text);
+  --color-destructive: var(--hf-danger-text);
+  --color-border: var(--hf-border);
+  --color-input: var(--hf-border-3);
+  --color-ring: var(--hf-ia);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* La landing es oscura por diseño (una sola superficie, no dos temas).
+   `:root` y `.dark` comparten los mismos valores para que las variantes `dark:`
+   de los componentes shadcn no cambien nada. */
+:root,
+.dark {
+  --background: var(--hf-bg);
+  --foreground: var(--hf-text);
+  --card: var(--hf-surface);
+  --card-foreground: var(--hf-text);
+  --popover: var(--hf-surface);
+  --popover-foreground: var(--hf-text);
+  --primary: var(--hf-accent);
+  --primary-foreground: var(--hf-on-accent);
+  --secondary: var(--hf-surface-2);
+  --secondary-foreground: var(--hf-text);
+  --muted: var(--hf-surface-2);
+  --muted-foreground: var(--hf-muted);
+  --accent: var(--hf-surface-3);
+  --accent-foreground: var(--hf-text);
+  --destructive: var(--hf-danger-text);
+  --border: var(--hf-border);
+  --input: var(--hf-border-3);
+  --ring: var(--hf-ia);
+  --radius: 0.75rem;
+  --chart-1: var(--hf-accent);
+  --chart-2: var(--hf-ia);
+  --chart-3: var(--hf-surface-3);
+  --chart-4: var(--hf-muted);
+  --chart-5: var(--hf-border-2);
+  --sidebar: var(--hf-surface);
+  --sidebar-foreground: var(--hf-text);
+  --sidebar-primary: var(--hf-accent);
+  --sidebar-primary-foreground: var(--hf-on-accent);
+  --sidebar-accent: var(--hf-surface-3);
+  --sidebar-accent-foreground: var(--hf-text);
+  --sidebar-border: var(--hf-border);
+  --sidebar-ring: var(--hf-ia);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-hf-bg text-hf-text antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Títulos: la tipografía del brand kit (Plus Jakarta Sans, 600/700/800) con
+     el tracking del kit (-0,025em). Va en `@layer base` a propósito: así una
+     utilidad de Tailwind lo puede pisar sin pelear con la hoja de estilos. */
+  h1,
+  h2 {
+    font-family: var(--hf-font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: rgb(249 115 22 / 0.32);
+    color: var(--hf-text);
+  }
+
+  /* Cifras y códigos en monoespaciada tabular: se alinean a la vista. */
+  .hf-num {
+    font-family: var(--hf-font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   FOCO — el indicador real es el `outline`, no la sombra. Una `box-shadow` de
+   anillo se pierde sobre superficiesPLANAS o la pisa Filament; el outline no.
+   Va sin capa a propósito: así le gana a `outline-none` de los utilidades.
+--------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--hf-focus);
+  outline-offset: 2px;
+}
+
+/* Velo del vídeo del hero: oscurece el bucle para que el texto cumpla 4,5:1
+   sobre su fotograma más claro (lo mide `tests/assetsLanding.test.ts`, caso 8). */
+[data-velo-hero] {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--hf-bg) 85%, transparent);
+}
+
+/* Deriva del fondo del hero: el vídeo hace su propio movimiento (el bucle),
+   y esta capa le añade un empuje lento, como una cámara que respira. Sólo
+   `transform`, que es lo que el compositor puede mover en GPU sin repintar.
+   La escala es CONSTANTE a propósito: el vídeo ya se reescala a cada
+   fotograma por `object-cover`, y animarla además hacía que el compositor
+   volviera a muestrear el fotograma entero en cada frame (el clic del hero
+   pasó de 136 ms a 216 ms). Animando sólo la traslación, el coste es nulo.
+   Con `prefers-reduced-motion: reduce` el vídeo no se reproduce (deja el
+   póster, `src/scripts/video.ts`) y la deriva se apaga también: el fondo
+   queda quieto. */
+@keyframes hf-deriva-fondo {
+  0% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.05) translate3d(-1.2%, -0.9%, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+}
+
+[data-fondo-video] {
+  animation: hf-deriva-fondo 38s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-fondo-video] {
+    animation: none;
+  }
+}
+
+/* Enlace de salto: solo visible cuando recibe foco. */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -100%;
+  z-index: 100;
+  border-radius: var(--hf-radius-sm);
+  background: var(--hf-accent);
+  color: var(--hf-on-accent);
+  padding: 0.625rem 1rem;
+  font-weight: 700;
+  transition: top var(--hf-dur) var(--hf-ease);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ---------------------------------------------------------------------------
+   CONTROLES DE FORMULARIO
+   Los componentes shadcn vienen con un fondo translúcido (`dark:bg-input/30`)
+   y con `h-8` (32 px). Con el fondo translúcido, el borde de 3:1 del token
+   `--input` queda en 2,17:1 contra el control: no cumple 1.4.11. Y 32 px no
+   es un área táctil válida. Acá se fijan: fondo de página, borde con 3:1 y
+   44 px de alto.
+   Va SIN capa a propósito: así le gana a las utilidades de Tailwind. Y con el
+   prefijo `html.dark` para ganarle en especificidad a las utilidades `dark:`
+   de shadcn, que traen `:is(.dark *)` y pesan más que un selector de atributo
+   pelado.
+--------------------------------------------------------------------------- */
+html.dark [data-slot="input"],
+html.dark [data-slot="textarea"],
+html.dark [data-slot="select-trigger"] {
+  background-color: var(--hf-bg);
+  border-color: var(--hf-border-3);
+  color: var(--hf-text);
+  min-height: 44px;
+}
+
+html.dark [data-slot="textarea"] {
+  min-height: 104px;
+}
+
+/* Botones: 44×44 como mínimo, también los de icono. */
+html.dark [data-slot="button"] {
+  min-height: 44px;
+}
+
+html.dark [data-slot="button"][data-size^="icon"] {
+  min-width: 44px;
+}
+
+/* ---------------------------------------------------------------------------
+   MOVIMIENTO — con `prefers-reduced-motion` nada se oculta y nada se anima:
+   el contenido se ve completo y quieto, sin depender del scroll.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Estado inicial de los bloques con revelado por scroll. Se aplica SOLO si el
+   documento lleva la clase `js-anim`, que añade un script en línea en el
+   <head>. Si GSAP no carga, el script la quita y todo el contenido queda
+   visible: nada depende de una animación para existir. */
+.js-anim [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-anim [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Cursor propio: se desactiva en táctil y con movimiento reducido. */
+@media (pointer: fine) {
+  .hf-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: 9999px;
+    border: 1px solid rgb(6 182 212 / 0.55);
+    background: rgb(6 182 212 / 0.12);
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    transition: width var(--hf-dur) var(--hf-ease),
+      height var(--hf-dur) var(--hf-ease),
+      margin var(--hf-dur) var(--hf-ease),
+      background-color var(--hf-dur) var(--hf-ease),
+      border-color var(--hf-dur) var(--hf-ease);
+    will-change: transform;
+  }
+
+  .hf-cursor[data-state="hover"] {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    background: rgb(249 115 22 / 0.14);
+    border-color: rgb(249 115 22 / 0.6);
+  }
+
+  .hf-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 91;
+    pointer-events: none;
+    opacity: 0;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    border-radius: 9999px;
+    background: var(--hf-ia);
+    will-change: transform;
+  }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .hf-cursor,
+  .hf-cursor-dot {
+    display: none;
+  }
+}

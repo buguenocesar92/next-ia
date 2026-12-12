@@ -1,0 +1,100 @@
+---
+import Monograma from "./Monograma.astro";
+import FranjaMarca from "./FranjaMarca.astro";
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="border-t border-hf-border bg-hf-bg">
+  <FranjaMarca />
+  <div
+    class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6"
+  >
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <Monograma lado={34} decorativo />
+          <span class="text-[15px] font-bold tracking-tight">Next-IA</span>
+        </div>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-hf-muted">
+          Plataforma comercial para PyMEs, construida sobre la arquitectura
+          Hefesto: núcleo <span class="hf-num text-hf-text">Memory-Safe</span> en
+          Rust, frontera políglota y operación con aprobación humana.
+        </p>
+        <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-hf-border bg-hf-surface px-3 py-1 text-xs font-medium text-hf-muted">
+          <span
+            class="inline-block size-1.5 rounded-full bg-hf-ia"
+            aria-hidden="true"></span>
+          Powered by Hefesto
+        </p>
+      </div>
+
+      <nav aria-label="Plataforma">
+        <h2 class="text-xs font-bold tracking-[0.14em] text-hf-text uppercase">
+          Plataforma
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a class="text-hf-muted no-underline hover:text-hf-text" href="#arquitectura"
+              >Arquitectura de 8 capas</a
+            >
+          </li>
+          <li>
+            <a class="text-hf-muted no-underline hover:text-hf-text" href="#metodo"
+              >Intake, Audit, Rescue, Transform</a
+            >
+          </li>
+          <li>
+            <a class="text-hf-muted no-underline hover:text-hf-text" href="#ia-operativa"
+              >IA con aprobación humana</a
+            >
+          </li>
+          <li>
+            <a class="text-hf-muted no-underline hover:text-hf-text" href="#facturacion"
+              >Facturación y cobros</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Confianza">
+        <h2 class="text-xs font-bold tracking-[0.14em] text-hf-text uppercase">
+          Confianza
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a class="text-hf-muted no-underline hover:text-hf-text" href="#seguridad"
+              >Seguridad y Ley 21.719</a
+            >
+          </li>
+          <li>
+            <a class="text-hf-muted no-underline hover:text-hf-text" href="#conectividad"
+              >MCP, APIs y CLI</a
+            >
+          </li>
+          <li>
+            <a class="text-hf-muted no-underline hover:text-hf-text" href="#cupos"
+              >Lista de espera</a
+            >
+          </li>
+          <li>
+            <a class="text-hf-muted no-underline hover:text-hf-text" href="#comparativa"
+              >Comparativa</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-4 border-t border-hf-border pt-6 text-xs text-hf-muted sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {anio} Next-IA · Next-IA es un proyecto de Hefesto.</p>
+      <p class="max-w-xl sm:text-right">
+        Esta página es estática y no carga recursos de terceros: ni fuentes
+        externas, ni analítica, ni CDN. El formulario de lista de espera es una
+        demostración local que no envía datos a ningún servidor.
+      </p>
+    </div>
+  </div>
+</footer>

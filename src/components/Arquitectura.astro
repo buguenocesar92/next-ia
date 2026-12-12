@@ -1,0 +1,122 @@
+---
+import { CAPAS, ETIQUETAS_ESTADO } from "../data/capas";
+import IlustracionCapa from "./IlustracionCapa.astro";
+
+const claseEstado: Record<string, string> = {
+  arquitectura: "border-hf-ia/45 text-hf-ia",
+  "hoja-de-ruta": "border-hf-accent/45 text-hf-accent",
+  "por-etapas": "border-hf-border-3 text-hf-muted",
+};
+---
+
+<section id="arquitectura" class="relative border-b border-hf-border bg-hf-bg">
+  <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+    <div class="max-w-3xl">
+      <p
+        class="text-[12px] font-bold tracking-[0.16em] text-hf-ia uppercase"
+        data-reveal
+      >
+        Arquitectura
+      </p>
+      <h2
+        class="mt-3 text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold tracking-[-0.02em] text-hf-text"
+        data-reveal
+      >
+        Ocho capas, una sola frontera
+      </h2>
+      <p class="mt-4 text-[15.5px] leading-relaxed text-hf-muted" data-reveal>
+        La frontera políglota es la decisión central de Hefesto: cada lenguaje
+        entra donde rinde y ninguno es el language del año pasado. La
+        comunicación entre capas pasa por contratos explícitos, no por
+        pegamentos.
+      </p>
+    </div>
+
+    {/*
+      Leyenda de honestidad: distingue lo que la arquitectura ES de lo que está
+      en construcción y de lo que se entrega por etapas. Sin esta leyenda, las
+      tres cosas se leerían como lo mismo.
+    */}
+    <ul
+      class="mt-8 flex flex-wrap gap-3 text-[12.5px]"
+      aria-label="Cómo leer esta sección"
+      data-reveal
+    >
+      {
+        [
+          {
+            clave: "arquitectura",
+            texto:
+              "Arquitectura: el diseño de la plataforma, cerrado y documentado.",
+          },
+          {
+            clave: "hoja-de-ruta",
+            texto:
+              "Hoja de ruta: está en construcción. Sin fecha prometida hasta el Intake.",
+          },
+          {
+            clave: "por-etapas",
+            texto:
+              "Por etapas: se activa en tu caso según lo que el Intake defina.",
+          },
+        ].map((item) => (
+          <li class="flex items-start gap-2 rounded-full border border-hf-border bg-hf-surface px-3.5 py-1.5 text-hf-muted">
+            <span
+              class={`mt-1 inline-block size-2 shrink-0 rounded-full ${item.clave === "arquitectura" ? "bg-hf-ia" : item.clave === "hoja-de-ruta" ? "bg-hf-accent" : "bg-hf-border-3"}`}
+              aria-hidden="true"
+            />
+            {item.texto}
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="mt-12 grid gap-5 md:grid-cols-2">
+      {
+        CAPAS.map((capa) => (
+          <li
+            class="hf-cursor-tilt group relative overflow-hidden rounded-[var(--hf-radius-lg)] border border-hf-border bg-hf-surface p-6 transition-colors duration-[var(--hf-dur)] hover:border-hf-border-3"
+            data-reveal
+            data-capa={capa.id}
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="flex size-12 shrink-0 items-center justify-center rounded-[var(--hf-radius-sm)] border border-hf-border bg-hf-bg">
+                  <IlustracionCapa id={capa.id} />
+                </span>
+                <div>
+                  <span class="hf-num block text-[11px] font-bold tracking-[0.18em] text-hf-muted">
+                    CAPA {capa.numero}
+                  </span>
+                  <h3 class="mt-1 text-[17px] leading-tight font-bold text-hf-text">
+                    {capa.nombre}
+                  </h3>
+                </div>
+              </div>
+              <span
+                class={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ${claseEstado[capa.estado]}`}
+              >
+                {ETIQUETAS_ESTADO[capa.estado]}
+              </span>
+            </div>
+
+            <p class="mt-5 text-[14.5px] leading-relaxed font-medium text-hf-text">
+              {capa.resumen}
+            </p>
+            <p class="mt-2.5 text-[13.5px] leading-relaxed text-hf-muted">
+              {capa.detalle}
+            </p>
+
+            <ul class="mt-5 flex flex-wrap gap-1.5">
+              {capa.stack.map((tecla) => (
+                <li class="rounded-full border border-hf-border bg-hf-bg px-2.5 py-1 text-[11.5px] font-medium text-hf-muted">
+                  <span class="hf-num">{tecla}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

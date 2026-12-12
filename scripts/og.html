@@ -1,0 +1,177 @@
+<!doctype html>
+<!--
+  Fuente de la imagen social (og:image, 1200×630).
+
+  Se renderiza en local con el Chromium de Playwright (ver README §Assets) y se
+  guarda como `public/og-image.png`. No usa ninguna API externa: la tipografía
+  es la misma variable de Geist que sirve la landing, leída del paquete local.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Geist Variable";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+          format("woff2-variations");
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #0f172a;
+        color: #f8fafc;
+        font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+        position: relative;
+      }
+
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
+          linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 100%);
+      }
+
+      .glow-cian {
+        position: absolute;
+        top: -220px;
+        left: 240px;
+        width: 720px;
+        height: 720px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, rgb(6 182 212 / 0.32) 0%, rgb(6 182 212 / 0) 68%);
+        filter: blur(90px);
+      }
+
+      .glow-naranja {
+        position: absolute;
+        right: -160px;
+        bottom: -220px;
+        width: 620px;
+        height: 620px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, rgb(249 115 22 / 0.34) 0%, rgb(249 115 22 / 0) 68%);
+        filter: blur(90px);
+      }
+
+      .stripe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        height: 8px;
+      }
+
+      .stripe i {
+        flex: 1;
+        border-top: 8px solid;
+      }
+
+      .contenido {
+        position: relative;
+        padding: 76px 84px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+      }
+
+      .marca {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      h1 {
+        font-size: 96px;
+        line-height: 0.92;
+        letter-spacing: -0.035em;
+        font-weight: 700;
+      }
+
+      .sello {
+        margin-top: 12px;
+        font-size: 20px;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #06b6d4;
+      }
+
+      .bajada {
+        max-width: 760px;
+        font-size: 30px;
+        line-height: 1.42;
+        color: #94a3b8;
+      }
+
+      .pie {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 22px;
+        color: #94a3b8;
+      }
+
+      .pastilla {
+        border: 1px solid #334155;
+        border-radius: 9999px;
+        padding: 10px 20px;
+        background: #1e293b;
+        color: #f8fafc;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="glow-cian"></div>
+    <div class="glow-naranja"></div>
+    <div class="stripe">
+      <i style="border-top-color: #f97316"></i>
+      <i style="border-top-color: #06b6d4"></i>
+      <i style="border-top-color: #475569"></i>
+    </div>
+
+    <div class="contenido">
+      <div class="marca">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96">
+          <rect width="48" height="48" rx="12" fill="#1E293B"></rect>
+          <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" fill="none" stroke="#334155" stroke-width="1.5"></rect>
+          <path d="M15 34V14l17 20V14" fill="none" stroke="#F8FAFC" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M31 27 41 17" fill="none" stroke="#F97316" stroke-width="3.2" stroke-linecap="round"></path>
+          <circle cx="42.4" cy="15.6" r="2.1" fill="#06B6D4"></circle>
+        </svg>
+        <div>
+          <h1>Next-IA</h1>
+          <p class="sello">Powered by Hefesto</p>
+        </div>
+      </div>
+
+      <p class="bajada">
+        La plataforma de operación para PyMEs: backoffice, automatización con
+        aprobación humana, facturación y datos, sobre una arquitectura
+        políglota.
+      </p>
+
+      <div class="pie">
+        <span class="pastilla">15 Cupos Fundadores</span>
+        <span>Acceso anticipado · Lista de espera abierta</span>
+      </div>
+    </div>
+  </body>
+</html>

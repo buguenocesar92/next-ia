@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    ".astro/types.d.ts",
+    "src/lib/**/*.ts",
+    "src/data/**/*.ts",
+    "src/scripts/**/*.ts",
+    "src/components/**/*.tsx",
+    "tests/**/*.ts"
+  ],
+  "exclude": ["dist", "node_modules"]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="hf-desenfoque" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="140" />
+    </filter>
+  </defs>
+  <rect width="1440" height="900" fill="#0e1629" />
+  <g filter="url(#hf-desenfoque)">
+    <ellipse cx="360" cy="240" rx="430" ry="300" fill="#f97316" opacity="0.55" />
+    <ellipse cx="1120" cy="690" rx="470" ry="330" fill="#06b6d4" opacity="0.45" />
+  </g>
+</svg>

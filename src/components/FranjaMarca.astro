@@ -1,0 +1,25 @@
+---
+interface Props {
+  /** Alto de la franja en píxeles. */
+  alto?: number;
+  class?: string;
+}
+
+const { alto = 4, class: className = "" } = Astro.props;
+---
+
+{/*
+  Franja de marca: la firma visual compartida con el resto del ecosistema
+  Hefesto (kit `hefesto-laravel-ui`). Tres bandas de borde superior: se dibuja
+  con bordes, no con degradado, para que también salga al imprimir.
+*/}
+<div
+  role="presentation"
+  aria-hidden="true"
+  class={`flex w-full shrink-0 overflow-hidden ${className}`}
+  style={`height:${alto}px`}
+>
+  <i class="flex-1 border-t" style="border-top-color:#F97316"></i>
+  <i class="flex-1 border-t" style="border-top-color:#06B6D4"></i>
+  <i class="flex-1 border-t" style="border-top-color:#475569"></i>
+</div>

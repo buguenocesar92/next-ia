@@ -1,0 +1,60 @@
+---
+/*
+  Capa decorativa de página: la aurora (SVG), el grano y las dos manchas de luz
+  que mueve `src/scripts/fondo.ts`.
+
+  Reglas:
+  · `aria-hidden="true"` y `pointer-events-none`: es decoración pura. Nunca
+    captura el puntero ni aparece en el árbol de accesibilidad;
+  · `position: fixed` + `inset: 0`: acompaña a la ventana, no al documento, así
+    que el scroll no la mueve;
+  · con `prefers-reduced-motion: reduce` no hay animación (lo decide el
+    script) ni `background-attachment: fixed`: el fondo queda estático;
+  · sólo tokens: el color sale de `--hf-accent` y `--hf-ia`, nunca de un
+    literal.
+
+  Nota de capa: las secciones de la landing llevan fondo opaco, así que una
+  capa detrás de ellas no se vería. Va por encima (z-10) con opacidad baja y
+  `pointer-events-none`: sólo añade luz al ambiente, sin tocar el contenido.
+  El encabezado (z-50) y el diálogo del asistente quedan por encima.
+*/
+---
+
+<div
+  data-fondo-aurora
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 z-10 overflow-hidden"
+>
+  {/* Aurora: el SVG ya trae las dos manchas de luz, en naranja y cian. */}
+  <div
+    class="absolute inset-0 bg-[url('/fondos/aurora.svg')] bg-fixed bg-cover bg-center bg-no-repeat opacity-[0.06] motion-reduce:bg-scroll"
+  >
+  </div>
+
+  {/* Grano: rompe las superficies planas con una textura monocroma de bajo
+      alpha. Sin `mix-blend-mode`: es una capa estática, no unacostura por
+      frame. */}
+  <div
+    class="absolute inset-0 bg-[url('/texturas/grano.webp')] bg-repeat opacity-[0.05]"
+  >
+  </div>
+
+  {/* Manchas: las desplaza `src/scripts/fondo.ts` (sólo transform y opacity).
+      La opacidad base es la del marcado: el script la lee y la usa como
+      punto de partida. Sin `filter: blur`: difuminar una capa fija que se
+      mueve en cada frame cuesta un repintado de toda la ventana y llevaba el
+      clic por encima de 600 ms. La suavidad la dan las paradas del
+      degradado. */}
+  <div
+    data-mancha="naranja"
+    class="absolute -top-[20vh] -left-[12vw] size-[68vmax] rounded-full opacity-10"
+    style="background:radial-gradient(circle,var(--hf-accent) 0%,color-mix(in srgb,var(--hf-accent) 55%,transparent) 22%,color-mix(in srgb,var(--hf-accent) 18%,transparent) 46%,transparent 70%)"
+  >
+  </div>
+  <div
+    data-mancha="cian"
+    class="absolute -bottom-[24vh] -right-[14vw] size-[62vmax] rounded-full opacity-7"
+    style="background:radial-gradient(circle,var(--hf-ia) 0%,color-mix(in srgb,var(--hf-ia) 55%,transparent) 22%,color-mix(in srgb,var(--hf-ia) 18%,transparent) 46%,transparent 70%)"
+  >
+  </div>
+</div>

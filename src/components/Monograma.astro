@@ -1,0 +1,54 @@
+---
+interface Props {
+  /** Lado del cuadrado en píxeles. */
+  lado?: number;
+  /** `true` cuando la imagen ya tiene texto al lado (se marca como decorativa). */
+  decorativo?: boolean;
+  titulo?: string;
+}
+
+const { lado = 40, decorativo = false, titulo = "Next-IA" } = Astro.props;
+---
+
+{/*
+  Monograma: N geométrica con destello diagonal ascendente.
+  SVG en línea a propósito: sin peticiones, nítido a cualquier tamaño y
+  estilable con los tokens. Sin `<text>`: el texto dentro del SVG lo mediría
+  la reja de contraste contra el recuadro, no contra la marca.
+*/}
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 48 48"
+  width={lado}
+  height={lado}
+  role={decorativo ? undefined : "img"}
+  aria-hidden={decorativo ? "true" : undefined}
+  aria-label={decorativo ? undefined : `Monograma de ${titulo}`}
+  focusable="false"
+  class="block shrink-0"
+>
+  <rect width="48" height="48" rx="12" fill="#1E293B"></rect>
+  <rect
+    x="0.75"
+    y="0.75"
+    width="46.5"
+    height="46.5"
+    rx="11.25"
+    fill="none"
+    stroke="#334155"
+    stroke-width="1.5"></rect>
+  <path
+    d="M15 34V14l17 20V14"
+    fill="none"
+    stroke="#F8FAFC"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+  <path
+    d="M31 27 41 17"
+    fill="none"
+    stroke="#F97316"
+    stroke-width="3.2"
+    stroke-linecap="round"></path>
+  <circle cx="42.4" cy="15.6" r="2.1" fill="#06B6D4"></circle>
+</svg>

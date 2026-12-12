@@ -1,0 +1,68 @@
+---
+/*
+ * Banda cinemática: el loop generado en este repositorio (ffmpeg), sin
+ * peticiones a terceros. `preload="none"` para que el archivo no entre en la
+ * descarga inicial; el póster es una imagen local y ligera.
+ *
+ * Con `prefers-reduced-motion: reduce` no se reproduce: el script de movimiento
+ * retira las fuentes y queda el póster, que es la misma escena quieta.
+ */
+---
+
+<section id="proceso" class="relative isolate overflow-hidden border-b border-hf-border bg-hf-bg">
+  <div class="absolute inset-0 -z-10">
+    <video
+      id="loop-cine"
+      data-loop-cine
+      class="h-full w-full object-cover opacity-45"
+      muted
+      playsinline
+      loop
+      preload="none"
+      poster="/video/cinta-poster.webp"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <source src="/video/cinta-loop.mp4" type="video/mp4" />
+      <source src="/video/cinta-loop.webm" type="video/webm" />
+    </video>
+    <div
+      class="absolute inset-0"
+      style="background:linear-gradient(to right,#0F172A 8%,rgba(15,23,42,0.72) 48%,rgba(15,23,42,0.35) 100%)"
+    >
+    </div>
+  </div>
+
+  <div class="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+    <div class="max-w-2xl">
+      <p class="text-[12px] font-bold tracking-[0.16em] text-hf-accent uppercase" data-reveal>
+        Del proceso al sistema
+      </p>
+      <h2
+        class="mt-3 text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold tracking-[-0.02em] text-hf-text"
+        data-reveal
+      >
+        No se vende una plataforma. Se construye sobre la tuya.
+      </h2>
+      <p class="mt-4 text-[15.5px] leading-relaxed text-hf-muted" data-reveal>
+        El punto de partida no es el producto: es el proceso que ya funciona en
+        tu empresa, aunque hoy viva en planillas, correos y memoria. La
+        plataforma entra por el Intake y se arma alrededor de eso.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="#metodo"
+          class="hf-cursor-magnetic inline-flex min-h-[48px] items-center justify-center rounded-[var(--hf-radius)] border border-hf-border-3 bg-hf-surface/80 px-6 text-[14px] font-semibold text-hf-text no-underline transition-colors duration-[var(--hf-dur)] hover:border-hf-accent"
+        >
+          Ver las cuatro etapas
+        </a>
+        <a
+          href="#cupos"
+          class="hf-cursor-magnetic inline-flex min-h-[48px] items-center justify-center rounded-[var(--hf-radius)] bg-hf-accent px-6 text-[14px] font-bold text-hf-on-accent no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-accent-strong"
+        >
+          Solicitar un cupo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

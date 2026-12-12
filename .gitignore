@@ -1,0 +1,26 @@
+# Dependencias y artefactos de la landing (Astro).
+# El .gitignore de la raíz cubre lo común; éste manda sobre lo suyo.
+
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+
+# Temporales del generador de assets. El generador escribe en un temporal y
+# lo renombra al final (escritura atómica); si una corrida se muere a mitad,
+# el temporal se queda en `public/` y no debe terminar versionado: es un
+# fichero a medio escribir que el navegador serviría como si fuera el asset.
+*.tmp.*
+
+# Directorios de build del arnés visual (`.verif-build-*`, `.verif-debug`):
+# son salida compilada, no código fuente. No se versionan y los escáneres no
+# los analizan: un bundle compilado no es fuente y sus hallazgos son ruido.
+.verif-*/
+
+# El fixture lleva tokens DE PRUEBA que GitHub bloquea al publicar (push protection).
+# Sigue en el repo local: aqui solo vive la copia publica de la landing.
+tests/fixtures/secrets-proveedor.txt
+tests/fixtures/clave-pem.txt

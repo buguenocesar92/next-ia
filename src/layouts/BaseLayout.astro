@@ -1,0 +1,96 @@
+---
+import "../styles/global.css";
+import Encabezado from "../components/Encabezado.astro";
+import PieDePagina from "../components/PieDePagina.astro";
+import Chatbot from "../components/Chatbot.tsx";
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+
+const base = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, base);
+const ogImage = new URL("/og-image.png", base);
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0F172A" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="Next-IA" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={ogImage.href} />
+
+    {
+      /*
+        Estado inicial del revelado por scroll. La clase la pone este script en
+        línea (corre antes del primer pintado). Si GSAP no llega a cargar, el
+        temporizador de seguridad la quita y todo el contenido queda visible:
+        nada de la página depende de una animación para existir.
+      */
+    }
+    <script is:inline>
+      document.documentElement.classList.add("js-anim");
+      window.__hfAnimFailsafe = window.setTimeout(function () {
+        document.documentElement.classList.remove("js-anim");
+      }, 2500);
+    </script>
+  </head>
+  <body class="min-h-screen bg-hf-bg text-hf-text">
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+    {/*
+      El contenido de la página va en su propio contenedor para poder volverlo
+      `inert` mientras el chatbot está abierto. El overlay del diálogo vive FUERA
+      de este contenedor: si quedara dentro, se iría sin foco con él.
+    */}
+    <div id="contenido-pagina">
+      <Encabezado />
+      <main id="contenido">
+        <slot />
+      </main>
+      <PieDePagina />
+    </div>
+
+    <Chatbot client:load />
+
+    {/*
+      Movimiento: GSAP, ScrollTrigger y Three.js entran por import() dinámico
+      después de `load`, en chunks aparte. El bundle inicial no los contiene.
+    */}
+    <script>
+      const cargarMovimiento = () => {
+        void import("../scripts/motion").catch(() => {
+          document.documentElement.classList.remove("js-anim");
+        });
+      };
+
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(cargarMovimiento, { timeout: 2500 });
+      } else {
+        globalThis.setTimeout(cargarMovimiento, 1200);
+      }
+    </script>
+  </body>
+</html>

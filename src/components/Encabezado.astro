@@ -1,0 +1,60 @@
+---
+import Monograma from "./Monograma.astro";
+import FranjaMarca from "./FranjaMarca.astro";
+
+const enlaces = [
+  { href: "#arquitectura", texto: "Arquitectura" },
+  { href: "#metodo", texto: "Método" },
+  { href: "#comparativa", texto: "Antes vs. Después" },
+  { href: "#seguridad", texto: "Seguridad" },
+  { href: "#cupos", texto: "15 cupos" },
+];
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-hf-border bg-hf-bg/95"
+>
+  <FranjaMarca class="hidden md:flex" />
+  <div
+    class="mx-auto flex w-full max-w-6xl items-center gap-4 px-4 py-3 sm:px-6"
+  >
+    <a
+      href="#contenido"
+      class="flex shrink-0 items-center gap-2.5 rounded-[var(--hf-radius-sm)] no-underline"
+    >
+      <Monograma lado={32} decorativo />
+      <span class="flex flex-col leading-none">
+        <span class="text-[15px] font-bold tracking-tight text-hf-text"
+          >Next-IA</span
+        >
+        <span class="mt-1 text-[10.5px] font-medium tracking-wide text-hf-muted"
+          >Powered by Hefesto</span
+        >
+      </span>
+    </a>
+
+    <nav aria-label="Secciones" class="ml-auto hidden md:block">
+      <ul class="flex items-center gap-1">
+        {
+          enlaces.map((enlace) => (
+            <li>
+              <a
+                href={enlace.href}
+                class="inline-flex min-h-[44px] items-center rounded-[var(--hf-radius-sm)] px-3 text-[13px] font-medium text-hf-muted no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-surface hover:text-hf-text"
+              >
+                {enlace.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a
+      href="#cupos"
+      class="ml-auto inline-flex min-h-[44px] items-center justify-center rounded-[var(--hf-radius-sm)] bg-hf-accent px-4 text-[13px] font-bold text-hf-on-accent no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-accent-strong md:ml-0"
+    >
+      Solicitar un cupo
+    </a>
+  </div>
+</header>
