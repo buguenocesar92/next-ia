@@ -56,7 +56,8 @@ describe("texto del programa de Cupos Fundadores", () => {
   });
 
   it("la respuesta del chatbot sobre cupos describe el programa y conserva el aviso del formulario", () => {
-    const bloque = preguntas.slice(preguntas.indexOf('id: "cupos"'), preguntas.indexOf('id: "pequena"'));
+    const inicio = preguntas.indexOf('id: "cupos"');
+    const bloque = preguntas.slice(inicio, preguntas.indexOf("id:", inicio + 1));
     expect(bloque).toContain("15 cupos");
     expect(bloque).toContain("implementación asistida");
     expect(bloque).toContain("tarifa congelada");
