@@ -1,16 +1,12 @@
 /**
- * El loop cinemático de la banda de proceso.
+ * Los loops de vídeo de la página (el del núcleo, enmarcado en el hero).
  *
  * · con `prefers-reduced-motion: reduce` NO se reproduce: se retiran las
  *   fuentes y queda el póster, que es la misma escena quieta;
- * · sin movimiento reducido, el vídeo se reproduce sólo cuando la sección está
+ * · sin movimiento reducido, el vídeo se reproduce sólo cuando su sección está
  *   a la vista y se pausa al salir: `preload="none"` evita descargar el
- *   archivo si el visitante nunca llega hasta ahí. La observación es sobre la
- *   sección, no sobre el vídeo, porque el fondo del hero está fijado a la
- *   ventana y el vídeo siempre estaría «a la vista»;
- * · se atienden TODAS las cintas marcadas (`data-loop-cine`), no sólo una: la
- *   cinta nueva y la anterior se comportan igual sin tocar este archivo otra
- *   vez.
+ *   archivo si el visitante nunca llega hasta ahí;
+ * · se atienden TODAS las cintas marcadas (`data-loop-cine`), no sólo una.
  */
 export function iniciarVideo(): void {
   const videos = Array.from(
@@ -32,10 +28,7 @@ export function iniciarVideo(): void {
   for (const video of videos) {
     video.setAttribute("data-movimiento", "completo");
 
-    // Se observa la SECCIÓN, no el vídeo: el fondo del hero está fijado a la
-    // ventana (`position: fixed`), así que el vídeo siempre está "a la vista"
-    // y se reproduciría aunque el visitante ya haya pasado el hero. Mirando
-    // la sección, el bucle se para cuando el hero sale de la pantalla.
+    // Se observa la sección que lo contiene: entra y sale junto con ella.
     const seccion =
       typeof video.closest === "function" ? video.closest("section") : null;
     const objetivo = seccion ?? video;

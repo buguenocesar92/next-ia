@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Encabezado from "../components/Encabezado.astro";
 import PieDePagina from "../components/PieDePagina.astro";
 import Chatbot from "../components/Chatbot.tsx";
+import bricolageLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url";
 
 interface Props {
   titulo: string;
@@ -22,7 +23,9 @@ const ogImage = new URL("/og-image.png", base);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0F172A" />
+    <meta name="theme-color" content="#0E1629" />
+    <link rel="preload" as="font" type="font/woff2" href={bricolageLatin} crossorigin />
+    <link rel="preload" as="image" href="/video/hero-poster.webp" fetchpriority="high" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonical.href} />
