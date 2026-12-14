@@ -10,9 +10,7 @@
  */
 export function iniciarVideo(): void {
   const videos = Array.from(
-    document.querySelectorAll<HTMLVideoElement>(
-      "video[data-loop-cine], video#loop-cine",
-    ),
+    document.querySelectorAll<HTMLVideoElement>("video[data-loop-cine]"),
   );
   if (videos.length === 0) return;
 

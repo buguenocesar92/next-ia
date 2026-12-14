@@ -2,59 +2,40 @@
 import { CICLO } from "../data/ciclo";
 ---
 
-<section id="metodo" class="relative border-b border-hf-border bg-hf-bg">
-  <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+<section id="metodo" class="relative border-b border-hf-line bg-hf-surface">
+  <div class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
     <div class="max-w-3xl">
       <p class="text-[12px] font-bold tracking-[0.16em] text-hf-ia uppercase" data-reveal>
         Método
       </p>
-      <h2
-        class="mt-3 text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold tracking-[-0.02em] text-hf-text"
-        data-reveal
-      >
+      <h2 class="mt-3 font-display text-[clamp(40px,5.4vw,76px)] leading-[0.92] font-extrabold tracking-[-0.045em] text-hf-text" data-reveal>
         Intake, Audit, Rescue, Transform
       </h2>
-      <p class="mt-4 text-[15.5px] leading-relaxed text-hf-muted" data-reveal>
+      <p class="mt-4 text-[17px] leading-relaxed text-hf-text-2" data-reveal>
         Cuatro etapas, siempre en este orden. Cada una tiene su propia garantía
         —lo que la empresa puede exigir— y su propio límite. La operación es
         por etapas: nada se salta, nada se hace a la fuerza.
       </p>
     </div>
 
-    <ol class="mt-12 grid gap-5 lg:grid-cols-4">
+    <ol aria-label="Etapas del método" class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-12">
       {
         CICLO.map((etapa, indice) => (
-          <li
-            class="relative flex flex-col rounded-[var(--hf-radius-lg)] border border-hf-border bg-hf-surface p-6"
-            data-reveal
-          >
+          <li class="flex flex-col" data-reveal>
             <div class="flex items-center gap-3">
-              <span class="hf-num flex size-9 items-center justify-center rounded-full border border-hf-accent/50 text-[13px] font-bold text-hf-accent">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full border border-hf-accent font-mono text-[14px] text-hf-accent">
                 {indice + 1}
               </span>
-              <div>
-                <h3 class="text-[16px] leading-tight font-bold text-hf-text">
-                  {etapa.nombre}
-                </h3>
-                <p class="text-[12px] text-hf-muted">{etapa.etiqueta}</p>
-              </div>
+              <span class="h-0.5 flex-1 bg-hf-line" aria-hidden="true" />
             </div>
-
-            <p class="mt-4 text-[13.5px] leading-relaxed text-hf-muted">
-              {etapa.resumen}
-            </p>
-
-            <ul class="mt-4 flex-1 space-y-2 border-t border-hf-border pt-4">
-              {etapa.pasos.map((paso) => (
-                <li class="flex items-start gap-2 text-[13px] leading-relaxed text-hf-text">
-                  <span class="mt-1.5 inline-block size-1.5 shrink-0 rounded-full bg-hf-border-3" aria-hidden="true" />
-                  {paso}
-                </li>
-              ))}
+            <h3 class="mt-5 font-display text-[30px] leading-none font-bold text-hf-text">{etapa.nombre}</h3>
+            <p class="mt-2 text-[14px] font-semibold text-hf-ia-strong">{etapa.etiqueta}</p>
+            <p class="mt-4 text-[15px] leading-relaxed text-hf-text-2">{etapa.resumen}</p>
+            <ul class="mt-4 mb-5 flex-1 list-disc space-y-1.5 pl-4 text-[14px] leading-relaxed text-hf-text-2">
+              {etapa.pasos.map((paso) => <li>{paso}</li>)}
             </ul>
-
-            <p class="mt-5 rounded-[var(--hf-radius-sm)] border border-hf-ia/30 bg-hf-ia/8 px-3.5 py-3 text-[12.5px] leading-relaxed text-hf-text">
-              <span class="font-bold text-hf-ia">Garantía:</span> {etapa.garantia}
+            <p class="rounded-[var(--hf-radius-sm)] bg-hf-bg px-4 py-3 text-[14px] leading-relaxed text-hf-text">
+              <strong class="text-hf-accent-300">Garantía:</strong> {etapa.garantia}
             </p>
           </li>
         ))

@@ -5,18 +5,10 @@ import Hero from "../components/Hero.astro";
 import Arquitectura from "../components/Arquitectura.astro";
 import EscenaFrontera from "../components/EscenaFrontera.astro";
 import CicloMigracion from "../components/CicloMigracion.astro";
-import BloqueCapacidad from "../components/BloqueCapacidad.astro";
+import Capacidades from "../components/Capacidades.astro";
 import SeccionCine from "../components/SeccionCine.astro";
 import ComparativaTabs from "../components/ComparativaTabs.tsx";
 import CuposFundadores from "../components/CuposFundadores.astro";
-import {
-  IA_OPERATIVA,
-  FACTURACION,
-  OMNICANAL,
-  CORREO_CORPORATIVO,
-  CONECTIVIDAD,
-  SEGURIDAD,
-} from "../data/capacidades";
 ---
 
 <BaseLayout
@@ -29,13 +21,8 @@ import {
   <Arquitectura />
   <EscenaFrontera />
   <CicloMigracion />
-  <BloqueCapacidad bloque={IA_OPERATIVA} />
-  <BloqueCapacidad bloque={FACTURACION} />
-  <BloqueCapacidad bloque={OMNICANAL} />
-  <BloqueCapacidad bloque={CORREO_CORPORATIVO} />
+  <Capacidades />
   <SeccionCine />
-  <BloqueCapacidad bloque={CONECTIVIDAD} />
-  <BloqueCapacidad bloque={SEGURIDAD} />
 
   <section id="comparativa" class="relative border-b border-hf-border bg-hf-bg">
     <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">

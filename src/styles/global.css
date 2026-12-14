@@ -302,6 +302,11 @@
   outline-offset: 2px;
 }
 
+/* Sobre la banda naranja el foco claro no llega a 3:1: va oscuro. */
+#proceso :focus-visible {
+  outline-color: var(--hf-bg);
+}
+
 /* Enlace de salto: solo visible cuando recibe foco. */
 .skip-link {
   position: absolute;

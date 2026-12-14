@@ -15,17 +15,25 @@ const nodos = [
   { id: "python", etiqueta: "Python", x: 50, y: 78 },
   { id: "astro", etiqueta: "Astro / TS", x: 18, y: 60 },
 ];
+
+const lenguajes = [
+  { nombre: "Rust", uso: "para el núcleo y los servicios de concurrencia." },
+  { nombre: "Go", uso: "para el borde y el gateway." },
+  { nombre: "PHP", uso: "para la operación y el backoffice." },
+  { nombre: "Python", uso: "para el trabajo por lotes." },
+  { nombre: "TypeScript", uso: "para la experiencia y los clientes nativos." },
+];
 ---
 
-<section id="frontera" class="relative border-b border-hf-border bg-hf-bg">
-  <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+<section id="frontera" class="relative border-b border-hf-line bg-hf-bg">
+  <div class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
     <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
       <div>
         <p class="text-[12px] font-bold tracking-[0.16em] text-hf-ia uppercase" data-reveal>
           La frontera políglota
         </p>
         <h2
-          class="mt-3 text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold tracking-[-0.02em] text-hf-text"
+          class="mt-3 font-display text-[clamp(40px,5.4vw,76px)] leading-[0.92] font-extrabold tracking-[-0.045em] text-hf-text"
           data-reveal
         >
           Un solo núcleo, cinco idiomas alrededor
@@ -35,27 +43,17 @@ const nodos = [
           nativo, WebAssembly en el navegador, HTTP y el outbox entre servicios.
           Lo que se comparte son los datos y las reglas, no el código.
         </p>
-        <ul class="mt-7 space-y-2.5 text-[14px] text-hf-muted" data-reveal>
-          <li class="flex items-start gap-2.5">
-            <span class="mt-1.5 inline-block size-1.5 shrink-0 rounded-full bg-hf-accent" aria-hidden="true"></span>
-            <span><span class="font-semibold text-hf-text">Rust</span> para el núcleo y los servicios de concurrencia.</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <span class="mt-1.5 inline-block size-1.5 shrink-0 rounded-full bg-hf-ia" aria-hidden="true"></span>
-            <span><span class="font-semibold text-hf-text">Go</span> para el borde y el gateway.</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <span class="mt-1.5 inline-block size-1.5 shrink-0 rounded-full bg-hf-border-3" aria-hidden="true"></span>
-            <span><span class="font-semibold text-hf-text">PHP</span> para la operación y el backoffice.</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <span class="mt-1.5 inline-block size-1.5 shrink-0 rounded-full bg-hf-muted" aria-hidden="true"></span>
-            <span><span class="font-semibold text-hf-text">Python</span> para el trabajo por lotes.</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <span class="mt-1.5 inline-block size-1.5 shrink-0 rounded-full bg-hf-accent-strong" aria-hidden="true"></span>
-            <span><span class="font-semibold text-hf-text">TypeScript</span> para la experiencia y los clientes nativos.</span>
-          </li>
+        <ul class="mt-8 border-t border-hf-line" data-reveal>
+          {
+            lenguajes.map((lenguaje) => (
+              <li class="grid grid-cols-1 gap-1 border-b border-hf-line py-3.5 sm:grid-cols-[140px_1fr] sm:gap-4">
+                <span class={`font-mono text-[14px] ${lenguaje.nombre === "Rust" ? "text-hf-accent" : "text-hf-ia-strong"}`}>
+                  {lenguaje.nombre}
+                </span>
+                <span class="text-[15px] text-hf-text-2">{lenguaje.uso}</span>
+              </li>
+            ))
+          }
         </ul>
       </div>
 

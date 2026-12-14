@@ -1,122 +1,102 @@
 ---
-import { CAPAS, ETIQUETAS_ESTADO } from "../data/capas";
-import IlustracionCapa from "./IlustracionCapa.astro";
+import { CAPAS, ETIQUETAS_ESTADO, type EstadoCapa } from "../data/capas";
 
-const claseEstado: Record<string, string> = {
-  arquitectura: "border-hf-ia/45 text-hf-ia",
-  "hoja-de-ruta": "border-hf-accent/45 text-hf-accent",
-  "por-etapas": "border-hf-border-3 text-hf-muted",
+/* El color del estado va sólo en la franja y en la barrita, nunca en el texto. */
+const colorEstado: Record<EstadoCapa, string> = {
+  arquitectura: "var(--hf-ia)",
+  "hoja-de-ruta": "var(--hf-accent)",
+  "por-etapas": "var(--hf-border-3)",
 };
+
+const leyenda: { clave: EstadoCapa; texto: string }[] = [
+  { clave: "arquitectura", texto: "el diseño de la plataforma, cerrado y documentado." },
+  { clave: "hoja-de-ruta", texto: "está en construcción. Sin fecha prometida hasta el Intake." },
+  { clave: "por-etapas", texto: "se activa en tu caso según lo que el Intake defina." },
+];
 ---
 
-<section id="arquitectura" class="relative border-b border-hf-border bg-hf-bg">
-  <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-    <div class="max-w-3xl">
-      <p
-        class="text-[12px] font-bold tracking-[0.16em] text-hf-ia uppercase"
-        data-reveal
-      >
-        Arquitectura
-      </p>
-      <h2
-        class="mt-3 text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold tracking-[-0.02em] text-hf-text"
-        data-reveal
-      >
-        Ocho capas, una sola frontera
-      </h2>
-      <p class="mt-4 text-[15.5px] leading-relaxed text-hf-muted" data-reveal>
+<section id="arquitectura" class="relative border-b border-hf-line bg-hf-bg-deep">
+  <div class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
+    <div class="grid items-end gap-8 md:grid-cols-[1.2fr_1fr]">
+      <div data-reveal>
+        <p class="text-[12px] font-bold tracking-[0.16em] text-hf-ia uppercase">Arquitectura</p>
+        <h2 class="mt-3 font-display text-[clamp(40px,5.4vw,76px)] leading-[0.92] font-extrabold tracking-[-0.045em] text-hf-text">
+          Ocho capas, una sola frontera
+        </h2>
+      </div>
+      <p class="text-[17px] leading-relaxed text-hf-text-2" data-reveal>
         La frontera políglota es la decisión central de Hefesto: cada lenguaje
-        entra donde rinde y ninguno es el language del año pasado. La
-        comunicación entre capas pasa por contratos explícitos, no por
-        pegamentos.
+        entra donde rinde. La comunicación entre capas pasa por contratos
+        explícitos, no por pegamentos.
       </p>
     </div>
 
-    {/*
-      Leyenda de honestidad: distingue lo que la arquitectura ES de lo que está
-      en construcción y de lo que se entrega por etapas. Sin esta leyenda, las
-      tres cosas se leerían como lo mismo.
-    */}
+    {/* Sin esta leyenda, los tres estados se leerían como lo mismo. */}
     <ul
-      class="mt-8 flex flex-wrap gap-3 text-[12.5px]"
-      aria-label="Cómo leer esta sección"
+      class="mt-10 flex flex-col gap-3 text-[14px] text-hf-muted md:flex-row md:flex-wrap md:gap-x-8"
+      aria-label="Cómo leer el estado de cada capa"
       data-reveal
     >
       {
-        [
-          {
-            clave: "arquitectura",
-            texto:
-              "Arquitectura: el diseño de la plataforma, cerrado y documentado.",
-          },
-          {
-            clave: "hoja-de-ruta",
-            texto:
-              "Hoja de ruta: está en construcción. Sin fecha prometida hasta el Intake.",
-          },
-          {
-            clave: "por-etapas",
-            texto:
-              "Por etapas: se activa en tu caso según lo que el Intake defina.",
-          },
-        ].map((item) => (
-          <li class="flex items-start gap-2 rounded-full border border-hf-border bg-hf-surface px-3.5 py-1.5 text-hf-muted">
+        leyenda.map((item) => (
+          <li class="flex items-start gap-2.5">
             <span
-              class={`mt-1 inline-block size-2 shrink-0 rounded-full ${item.clave === "arquitectura" ? "bg-hf-ia" : item.clave === "hoja-de-ruta" ? "bg-hf-accent" : "bg-hf-border-3"}`}
+              class="mt-1 inline-block h-4 w-1 shrink-0"
+              style={`background-color:${colorEstado[item.clave]}`}
               aria-hidden="true"
             />
-            {item.texto}
+            <span>
+              <strong class="text-hf-text">{ETIQUETAS_ESTADO[item.clave]}</strong>: {item.texto}
+            </span>
           </li>
         ))
       }
     </ul>
 
-    <ul class="mt-12 grid gap-5 md:grid-cols-2">
-      {
-        CAPAS.map((capa) => (
-          <li
-            class="hf-cursor-tilt group relative overflow-hidden rounded-[var(--hf-radius-lg)] border border-hf-border bg-hf-surface p-6 transition-colors duration-[var(--hf-dur)] hover:border-hf-border-3"
-            data-reveal
-            data-capa={capa.id}
-          >
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span class="flex size-12 shrink-0 items-center justify-center rounded-[var(--hf-radius-sm)] border border-hf-border bg-hf-bg">
-                  <IlustracionCapa id={capa.id} />
-                </span>
-                <div>
-                  <span class="hf-num block text-[11px] font-bold tracking-[0.18em] text-hf-muted">
-                    CAPA {capa.numero}
-                  </span>
-                  <h3 class="mt-1 text-[17px] leading-tight font-bold text-hf-text">
-                    {capa.nombre}
-                  </h3>
-                </div>
-              </div>
-              <span
-                class={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ${claseEstado[capa.estado]}`}
+    <div
+      class="mt-8 overflow-x-auto rounded-[var(--hf-radius-lg)] border border-hf-line bg-hf-bg"
+      tabindex="0"
+      role="region"
+      aria-label="Tabla de las ocho capas (desplazable)"
+      data-reveal
+    >
+      <table class="w-full min-w-[860px] border-collapse text-left text-[14px]">
+        <caption class="sr-only">Las ocho capas de Next-IA, con su stack y su estado</caption>
+        <thead>
+          <tr class="text-[13px] text-hf-muted">
+            <th scope="col" class="px-5 py-3 font-semibold">Capa</th>
+            <th scope="col" class="px-5 py-3 font-semibold">Qué resuelve</th>
+            <th scope="col" class="px-5 py-3 font-semibold">Stack</th>
+            <th scope="col" class="px-5 py-3 font-semibold">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            CAPAS.map((capa) => (
+              <tr
+                data-capa={capa.id}
+                class="border-t border-hf-line align-top"
+                style={`box-shadow:inset 4px 0 0 ${colorEstado[capa.estado]}`}
               >
-                {ETIQUETAS_ESTADO[capa.estado]}
-              </span>
-            </div>
-
-            <p class="mt-5 text-[14.5px] leading-relaxed font-medium text-hf-text">
-              {capa.resumen}
-            </p>
-            <p class="mt-2.5 text-[13.5px] leading-relaxed text-hf-muted">
-              {capa.detalle}
-            </p>
-
-            <ul class="mt-5 flex flex-wrap gap-1.5">
-              {capa.stack.map((tecla) => (
-                <li class="rounded-full border border-hf-border bg-hf-bg px-2.5 py-1 text-[11.5px] font-medium text-hf-muted">
-                  <span class="hf-num">{tecla}</span>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ul>
+                <th scope="row" class="px-5 py-4 whitespace-nowrap">
+                  <span class="mr-3 font-mono text-[13px] font-normal text-hf-muted">{capa.numero}</span>
+                  <span class="font-display text-[19px] font-bold text-hf-text">{capa.nombre}</span>
+                </th>
+                <td class="px-5 py-4">
+                  <p class="text-hf-text">{capa.resumen}</p>
+                  <p class="mt-1.5 text-[13.5px] leading-relaxed text-hf-muted">{capa.detalle}</p>
+                </td>
+                <td class="px-5 py-4 font-mono text-[13px] text-hf-text-2">{capa.stack.join(" · ")}</td>
+                <td class="px-5 py-4 whitespace-nowrap text-hf-text">{ETIQUETAS_ESTADO[capa.estado]}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-5 text-[13.5px] leading-relaxed text-hf-muted" data-reveal>
+      Seis capas de código y dos de confianza. Cada lenguaje entra donde rinde;
+      la frontera se cruza por contratos, no por pegamentos.
+    </p>
   </div>
 </section>

@@ -1,0 +1,52 @@
+---
+import {
+  IA_OPERATIVA,
+  FACTURACION,
+  OMNICANAL,
+  CORREO_CORPORATIVO,
+  CONECTIVIDAD,
+  SEGURIDAD,
+} from "../data/capacidades";
+
+const bloques = [IA_OPERATIVA, FACTURACION, OMNICANAL, CORREO_CORPORATIVO, CONECTIVIDAD, SEGURIDAD];
+---
+
+<section id="capacidades" aria-labelledby="cap-titulo" class="relative border-b border-hf-line bg-hf-bg">
+  <div class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
+    <div class="max-w-3xl">
+      <h2 id="cap-titulo" class="mt-3 font-display text-[clamp(40px,5.4vw,76px)] leading-[0.92] font-extrabold tracking-[-0.045em] text-hf-text" data-reveal>
+        IA que propone. Personas que deciden.
+      </h2>
+      <p class="mt-4 text-[17px] leading-relaxed text-hf-text-2" data-reveal>
+        La IA lee, extrae y propone. No ejecuta ni publica por su cuenta: eso lo firma una persona. Seis capacidades, con la misma trazabilidad.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] gap-x-14 gap-y-0">
+      {
+        bloques.map((bloque) => (
+          <article id={bloque.id} class="border-t border-hf-line py-8" data-reveal>
+            <p
+              class={`text-[12px] font-bold tracking-[0.16em] uppercase ${bloque.acento === "ia" ? "text-hf-ia-strong" : "text-hf-accent-300"}`}
+            >
+              {bloque.eyebrow}
+            </p>
+            <h3 class="mt-3 font-display text-[28px] leading-[0.98] font-bold text-hf-text">{bloque.titulo}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-hf-text-2">{bloque.resumen}</p>
+            <ul class="mt-5 space-y-3 text-[14px] leading-relaxed">
+              {bloque.puntos.map((punto) => (
+                <li>
+                  <strong class="block text-hf-text">{punto.titulo}</strong>
+                  <span class="text-hf-muted">{punto.detalle}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-5 text-[14px] leading-relaxed text-hf-text-2">
+              <strong class="text-hf-text">Límite:</strong> {bloque.limite}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
