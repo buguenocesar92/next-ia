@@ -11,36 +11,37 @@ const enlaces = [
 ];
 ---
 
-<header
-  class="sticky top-0 z-50 border-b border-hf-border bg-hf-bg/95"
->
-  <FranjaMarca class="hidden md:flex" />
+<header class="sticky top-0 z-50 border-b border-hf-line bg-hf-bg/95">
+  <FranjaMarca />
   <div
-    class="mx-auto flex w-full max-w-6xl items-center gap-4 px-4 py-3 sm:px-6"
+    class="mx-auto flex w-full max-w-7xl items-center gap-3 px-4 py-2.5 sm:px-6"
   >
     <a
       href="#contenido"
-      class="flex shrink-0 items-center gap-2.5 rounded-[var(--hf-radius-sm)] no-underline"
+      class="mr-auto flex shrink-0 items-center gap-2.5 rounded-[var(--hf-radius-sm)] no-underline"
     >
-      <Monograma lado={32} decorativo />
+      <Monograma lado={34} decorativo />
       <span class="flex flex-col leading-none">
-        <span class="text-[15px] font-bold tracking-tight text-hf-text"
+        <span class="font-display text-[20px] font-bold tracking-tight text-hf-text"
           >Next-IA</span
         >
-        <span class="mt-1 text-[10.5px] font-medium tracking-wide text-hf-muted"
+        <span class="mt-1 hidden text-[13px] text-hf-muted sm:block md:hidden xl:block"
           >Powered by Hefesto</span
         >
       </span>
     </a>
 
-    <nav aria-label="Secciones" class="ml-auto hidden md:block">
-      <ul class="flex items-center gap-1">
+    <nav aria-label="Secciones">
+      <ul
+        id="menu-secciones"
+        class="hidden absolute inset-x-0 top-full flex-col gap-1 border-b border-hf-line bg-hf-surface px-4 py-3 md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0"
+      >
         {
           enlaces.map((enlace) => (
             <li>
               <a
                 href={enlace.href}
-                class="inline-flex min-h-[44px] items-center rounded-[var(--hf-radius-sm)] px-3 text-[13px] font-medium text-hf-muted no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-surface hover:text-hf-text"
+                class="inline-flex min-h-[44px] items-center rounded-[var(--hf-radius-sm)] px-2 text-[14.5px] whitespace-nowrap text-hf-text-2 no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-surface hover:text-hf-text lg:px-3"
               >
                 {enlace.texto}
               </a>
@@ -52,9 +53,67 @@ const enlaces = [
 
     <a
       href="#cupos"
-      class="ml-auto inline-flex min-h-[44px] items-center justify-center rounded-[var(--hf-radius-sm)] bg-hf-accent px-4 text-[13px] font-bold text-hf-on-accent no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-accent-strong md:ml-0"
+      class="inline-flex min-h-[44px] items-center justify-center rounded-[var(--hf-radius-sm)] bg-hf-accent px-4 text-[13px] font-bold whitespace-nowrap text-hf-on-accent no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-accent-strong"
     >
       Solicitar un cupo
     </a>
+
+    {/* Nace oculto: sin JavaScript no queda un botón inerte (los enlaces
+        siguen en el pie). */}
+    <button
+      type="button"
+      hidden
+      data-boton-menu
+      aria-label="Abrir menú de secciones"
+      aria-expanded="false"
+      aria-controls="menu-secciones"
+      class="inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--hf-radius-sm)] border border-hf-border-3 text-hf-text md:hidden"
+    >
+      <svg
+        class="size-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
   </div>
 </header>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>("[data-boton-menu]");
+  const menu = document.getElementById("menu-secciones");
+  const cabecera = boton?.closest("header");
+
+  if (boton && menu && cabecera) {
+    const abrir = (abierto: boolean) => {
+      boton.setAttribute("aria-expanded", String(abierto));
+      menu.classList.toggle("hidden", !abierto);
+      menu.classList.toggle("flex", abierto);
+    };
+    const estaAbierto = () => boton.getAttribute("aria-expanded") === "true";
+
+    boton.hidden = false;
+    boton.addEventListener("click", () => abrir(!estaAbierto()));
+    cabecera.addEventListener("keydown", (evento) => {
+      if (evento.key !== "Escape" || !estaAbierto()) return;
+      abrir(false);
+      boton.focus();
+    });
+    menu.addEventListener("click", (evento) => {
+      if ((evento.target as Element).closest("a")) abrir(false);
+    });
+    // Desplegable no modal: se cierra cuando el foco sale de la cabecera.
+    cabecera.addEventListener("focusout", (evento) => {
+      const destino = evento.relatedTarget;
+      if (destino instanceof Node && !cabecera.contains(destino)) abrir(false);
+    });
+    window.matchMedia("(min-width: 48rem)").addEventListener("change", (evento) => {
+      if (evento.matches) abrir(false);
+    });
+  }
+</script>

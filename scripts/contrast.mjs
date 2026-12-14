@@ -152,6 +152,9 @@ const ROLES = {
   peligro: "--hf-danger",
   exito: "--hf-success",
   aviso: "--hf-warning",
+  "texto-2": "--hf-text-2",
+  "fondo-profundo": "--hf-bg-deep",
+  "energia-300": "--hf-accent-300",
 };
 
 const TOKENS = tokensDelCss(readFileSync(CSS, "utf8"));
@@ -204,6 +207,15 @@ const PARES = [
   ["texto", "superficie", "ui", 3, "Indicador de foco contra una tarjeta"],
   ["borde", "fondo", "decorativo", 0, "Bordes decorativos de tarjeta y separadores (1.4.11 no aplica)"],
   ["borde", "superficie", "decorativo", 0, "Separadores dentro de tarjeta (decorativo)"],
+  ["texto-2", "fondo", "texto", 4.5, "Texto de cuerpo sobre el fondo"],
+  ["texto-2", "fondo-profundo", "texto", 4.5, "Texto de cuerpo sobre las secciones alternas"],
+  ["texto-2", "superficie", "texto", 4.5, "Texto de cuerpo sobre tarjeta"],
+  ["muted", "fondo-profundo", "texto", 4.5, "Texto secundario sobre las secciones alternas"],
+  ["energia", "fondo-profundo", "texto", 4.5, "Naranja como texto sobre las secciones alternas"],
+  ["fondo", "energia", "ui", 3, "Foco y borde oscuros en la banda naranja"],
+  ["energia-300", "fondo", "texto", 4.5, "Naranja claro como texto sobre el fondo"],
+  ["energia-300", "superficie", "texto", 4.5, "Naranja claro como texto sobre tarjeta"],
+  ["energia-300", "fondo-profundo", "texto", 4.5, "Naranja claro como texto sobre las secciones alternas"],
 ];
 
 /* --- cálculo -------------------------------------------------------------- */

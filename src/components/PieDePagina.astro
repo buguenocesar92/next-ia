@@ -5,16 +5,16 @@ import FranjaMarca from "./FranjaMarca.astro";
 const anio = new Date().getFullYear();
 ---
 
-<footer class="border-t border-hf-border bg-hf-bg">
+<footer class="border-t border-hf-line bg-hf-bg">
   <FranjaMarca />
   <div
-    class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6"
+    class="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6"
   >
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
         <div class="flex items-center gap-2.5">
           <Monograma lado={34} decorativo />
-          <span class="text-[15px] font-bold tracking-tight">Next-IA</span>
+          <span class="font-display text-[40px] leading-none font-extrabold tracking-tight">Next-IA</span>
         </div>
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-hf-muted">
           Plataforma comercial para PyMEs, construida sobre la arquitectura
@@ -30,27 +30,27 @@ const anio = new Date().getFullYear();
       </div>
 
       <nav aria-label="Plataforma">
-        <h2 class="text-xs font-bold tracking-[0.14em] text-hf-text uppercase">
+        <h2 class="font-sans text-xs font-bold tracking-[0.14em] text-hf-text uppercase">
           Plataforma
         </h2>
-        <ul class="mt-4 space-y-2.5 text-sm">
+        <ul class="mt-3 space-y-0.5 text-sm">
           <li>
-            <a class="text-hf-muted no-underline hover:text-hf-text" href="#arquitectura"
+            <a class="inline-block py-1.5 text-hf-ia-strong no-underline hover:text-hf-text" href="#arquitectura"
               >Arquitectura de 8 capas</a
             >
           </li>
           <li>
-            <a class="text-hf-muted no-underline hover:text-hf-text" href="#metodo"
+            <a class="inline-block py-1.5 text-hf-ia-strong no-underline hover:text-hf-text" href="#metodo"
               >Intake, Audit, Rescue, Transform</a
             >
           </li>
           <li>
-            <a class="text-hf-muted no-underline hover:text-hf-text" href="#ia-operativa"
+            <a class="inline-block py-1.5 text-hf-ia-strong no-underline hover:text-hf-text" href="#ia-operativa"
               >IA con aprobación humana</a
             >
           </li>
           <li>
-            <a class="text-hf-muted no-underline hover:text-hf-text" href="#facturacion"
+            <a class="inline-block py-1.5 text-hf-ia-strong no-underline hover:text-hf-text" href="#facturacion"
               >Facturación y cobros</a
             >
           </li>
@@ -58,27 +58,27 @@ const anio = new Date().getFullYear();
       </nav>
 
       <nav aria-label="Confianza">
-        <h2 class="text-xs font-bold tracking-[0.14em] text-hf-text uppercase">
+        <h2 class="font-sans text-xs font-bold tracking-[0.14em] text-hf-text uppercase">
           Confianza
         </h2>
-        <ul class="mt-4 space-y-2.5 text-sm">
+        <ul class="mt-3 space-y-0.5 text-sm">
           <li>
-            <a class="text-hf-muted no-underline hover:text-hf-text" href="#seguridad"
+            <a class="inline-block py-1.5 text-hf-ia-strong no-underline hover:text-hf-text" href="#seguridad"
               >Seguridad y Ley 21.719</a
             >
           </li>
           <li>
-            <a class="text-hf-muted no-underline hover:text-hf-text" href="#conectividad"
+            <a class="inline-block py-1.5 text-hf-ia-strong no-underline hover:text-hf-text" href="#conectividad"
               >MCP, APIs y CLI</a
             >
           </li>
           <li>
-            <a class="text-hf-muted no-underline hover:text-hf-text" href="#cupos"
+            <a class="inline-block py-1.5 text-hf-ia-strong no-underline hover:text-hf-text" href="#cupos"
               >Lista de espera</a
             >
           </li>
           <li>
-            <a class="text-hf-muted no-underline hover:text-hf-text" href="#comparativa"
+            <a class="inline-block py-1.5 text-hf-ia-strong no-underline hover:text-hf-text" href="#comparativa"
               >Comparativa</a
             >
           </li>
@@ -87,7 +87,7 @@ const anio = new Date().getFullYear();
     </div>
 
     <div
-      class="mt-12 flex flex-col gap-4 border-t border-hf-border pt-6 text-xs text-hf-muted sm:flex-row sm:items-center sm:justify-between"
+      class="mt-12 flex flex-col gap-4 border-t border-hf-line pt-6 text-xs text-hf-muted sm:flex-row sm:items-center sm:justify-between"
     >
       <p>© {anio} Next-IA · Next-IA es un proyecto de Hefesto.</p>
       <p class="max-w-xl sm:text-right">

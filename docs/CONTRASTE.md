@@ -54,6 +54,15 @@ cian `#06B6D4` y texto `#F8FAFC`.
 | Indicador de foco contra una tarjeta | `#F8FAFC` sobre `#162038` | 15.47:1 | 3:1 | Cumple |
 | Bordes decorativos de tarjeta y separadores (1.4.11 no aplica) | `#94A3B8 @ 16%` sobre `#0E1629` | 1.30:1 | 0:1 | Cumple |
 | Separadores dentro de tarjeta (decorativo) | `#94A3B8 @ 16%` sobre `#162038` | 1.32:1 | 0:1 | Cumple |
+| Texto de cuerpo sobre el fondo | `#CBD5E1` sobre `#0E1629` | 12.14:1 | 4.5:1 | Cumple |
+| Texto de cuerpo sobre las secciones alternas | `#CBD5E1` sobre `#0B1222` | 12.59:1 | 4.5:1 | Cumple |
+| Texto de cuerpo sobre tarjeta | `#CBD5E1` sobre `#162038` | 10.90:1 | 4.5:1 | Cumple |
+| Texto secundario sobre las secciones alternas | `#94A3B8` sobre `#0B1222` | 7.29:1 | 4.5:1 | Cumple |
+| Naranja como texto sobre las secciones alternas | `#F97316` sobre `#0B1222` | 6.67:1 | 4.5:1 | Cumple |
+| Foco y borde oscuros en la banda naranja | `#0E1629` sobre `#F97316` | 6.43:1 | 3:1 | Cumple |
+| Naranja claro como texto sobre el fondo | `#FDBA74` sobre `#0E1629` | 10.68:1 | 4.5:1 | Cumple |
+| Naranja claro como texto sobre tarjeta | `#FDBA74` sobre `#162038` | 9.59:1 | 4.5:1 | Cumple |
+| Naranja claro como texto sobre las secciones alternas | `#FDBA74` sobre `#0B1222` | 11.08:1 | 4.5:1 | Cumple |
 
 ## Notas
 
