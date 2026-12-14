@@ -3,10 +3,9 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 // La landing es 100 % estática: no hay servidor, no hay render en runtime.
-// `site` se define por entorno (`PUBLIC_SITE_URL`) para no fijar un dominio inventado:
-// mientras no exista, las URLs canónicas y og:image se resuelven relativas al host real.
+// `site` se toma de `PUBLIC_SITE_URL`; si no está definida o está vacía se usa el dominio provisional (decisión 14-dic-2026) hasta comprar el real.
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL,
+  site: process.env.PUBLIC_SITE_URL || "https://next.hefesto-studio.cl",
   output: 'static',
   integrations: [react()],
   vite: {

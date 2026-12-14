@@ -1,6 +1,5 @@
 ---
 import CuposDisponibles from "./CuposDisponibles.tsx";
-import FormularioWhitelist from "./FormularioWhitelist.tsx";
 
 const incluye = [
   {
@@ -86,7 +85,21 @@ const incluye = [
       </div>
 
       <div data-reveal>
-        <FormularioWhitelist client:visible />
+        <div class="rounded-[var(--hf-radius-lg)] border border-hf-border bg-hf-surface p-5 sm:p-7">
+          <h3 class="text-[18px] font-bold text-hf-text">Inscripciones pronto</h3>
+          <p class="mt-3 text-[14.5px] leading-relaxed text-hf-muted">
+            Esta página todavía no recibe solicitudes. Por ahora escríbenos por
+            Instagram
+            <a
+              href="https://www.instagram.com/next_ia.cl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-hf-text underline underline-offset-4 hover:text-hf-accent"
+              >@next_ia.cl<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+            >
+            y te contamos cómo seguir.
+          </p>
+        </div>
       </div>
     </div>
   </div>

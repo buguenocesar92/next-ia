@@ -32,7 +32,7 @@ export const CAPAS: Capa[] = [
     stack: ["Astro 7", "React 19", "Tauri v2"],
     resumen: "Web rápida y clientes nativos de escritorio.",
     detalle:
-      "Astro entrega la web en HTML y CSS, con JavaScript solo donde hace falta. React queda reservado para las islas que de verdad lo necesitan (chatbot, formulario de cupos, comparativa). Tauri v2 empaqueta la misma aplicación como cliente nativo, sin Electron: el binario pesa una fracción y no lleva un navegador entero adentro.",
+      "Astro entrega la web en HTML y CSS, con JavaScript solo donde hace falta. React queda reservado para las islas que de verdad lo necesitan (chatbot, estado de los cupos, comparativa). Tauri v2 empaqueta la misma aplicación como cliente nativo, sin Electron: el binario pesa una fracción y no lleva un navegador entero adentro.",
     estado: "arquitectura",
   },
   {

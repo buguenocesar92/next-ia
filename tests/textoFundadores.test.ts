@@ -16,6 +16,7 @@ const hero = leer("src/components/Hero.astro");
 const cupos = leer("src/components/CuposFundadores.astro");
 const preguntas = leer("src/data/preguntas.ts");
 const indice = leer("src/pages/index.astro");
+const pie = leer("src/components/PieDePagina.astro");
 
 describe("texto del programa de Cupos Fundadores", () => {
   it("el hero lleva la propuesta de valor vigente", () => {
@@ -55,14 +56,34 @@ describe("texto del programa de Cupos Fundadores", () => {
     }
   });
 
-  it("la respuesta del chatbot sobre cupos describe el programa y conserva el aviso del formulario", () => {
+  it("la respuesta del chatbot sobre cupos describe el programa y dice la verdad sobre las inscripciones", () => {
     const inicio = preguntas.indexOf('id: "cupos"');
     const bloque = preguntas.slice(inicio, preguntas.indexOf("id:", inicio + 1));
     expect(bloque).toContain("15 cupos");
     expect(bloque).toContain("implementación asistida");
     expect(bloque).toContain("tarifa congelada");
     expect(bloque).toContain("auditoría inicial de procesos");
-    expect(bloque).toContain("demostración local");
+    expect(bloque).toContain("@next_ia.cl");
+    expect(bloque).not.toContain("demostración local");
+    expect(bloque).not.toContain("canal habitual");
+  });
+
+  it("la respuesta sin coincidencia apunta al mismo canal real", () => {
+    const sin = preguntas.slice(preguntas.indexOf("RESPUESTA_SIN_COINCIDENCIA"));
+    expect(sin).toContain("Instagram @next_ia.cl");
+    expect(sin).not.toContain("canal habitual");
+    expect(sin).not.toContain("formulario de cupos");
+  });
+
+  it("mientras no exista /api/waitlist el formulario no se monta y la seccion dice «Inscripciones pronto»", () => {
+    expect(cupos).not.toContain("FormularioWhitelist");
+    expect(cupos).toContain("Inscripciones pronto");
+    expect(cupos).toContain('href="https://www.instagram.com/next_ia.cl/"');
+  });
+
+  it("el pie ya no llama demostracion local al formulario", () => {
+    expect(pie).not.toContain("demostración local");
+    expect(pie).toContain("abren pronto");
   });
 
   it("no se inventan precios ni fechas en los textos tocados", () => {

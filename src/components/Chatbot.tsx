@@ -27,7 +27,7 @@ type Mensaje = {
 };
 
 const SALUDO =
-  "Hola. Soy el asistente de Next-IA (Powered by Hefesto). Respondo con la documentación de la plataforma; si tu caso no está aquí, escríbelo y lo revisamos a mano.";
+  "Hola. Soy el asistente de Next-IA (Powered by Hefesto). Respondo con la documentación de la plataforma; si tu caso no está aquí, escríbenos por Instagram @next_ia.cl.";
 
 export default function Chatbot() {
   const [abierto, setAbierto] = useState(false);
@@ -128,7 +128,7 @@ export default function Chatbot() {
         {
           id: `a-${Date.now()}`,
           rol: "asistente",
-          texto: "No pude responder en este momento. Prueba con una de las preguntas sugeridas o escríbenos por el formulario de cupos.",
+          texto: "No pude responder en este momento. Prueba con una de las preguntas sugeridas o escríbenos por Instagram @next_ia.cl.",
         },
       ]);
     } finally {
