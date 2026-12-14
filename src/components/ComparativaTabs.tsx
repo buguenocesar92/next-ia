@@ -10,7 +10,7 @@ import { COMPARATIVA } from "@/data/comparativa";
  * aunque el JavaScript no llegue a cargar.
  */
 const PESTANA =
-  "min-h-[44px] rounded-[8px] px-4 py-2 text-[14px] text-hf-text-2 data-[state=active]:bg-hf-surface-2 data-[state=active]:text-hf-text data-[state=active]:shadow-[inset_0_-3px_0_var(--hf-accent)] dark:data-[state=active]:bg-hf-surface-2";
+  "min-h-[44px] rounded-[8px] px-4 py-2 text-[14px] text-hf-text-2 data-[state=active]:bg-hf-surface-2! data-[state=active]:text-hf-text data-[state=active]:shadow-[inset_0_-3px_0_var(--hf-accent)]!";
 
 export default function ComparativaTabs() {
   return (
