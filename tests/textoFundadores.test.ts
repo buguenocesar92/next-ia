@@ -63,14 +63,14 @@ describe("texto del programa de Cupos Fundadores", () => {
     expect(bloque).toContain("implementación asistida");
     expect(bloque).toContain("tarifa congelada");
     expect(bloque).toContain("auditoría inicial de procesos");
-    expect(bloque).toContain("@nextia.cl");
+    expect(bloque).toContain("@next_ia.cl");
     expect(bloque).not.toContain("demostración local");
     expect(bloque).not.toContain("canal habitual");
   });
 
   it("la respuesta sin coincidencia apunta al mismo canal real", () => {
     const sin = preguntas.slice(preguntas.indexOf("RESPUESTA_SIN_COINCIDENCIA"));
-    expect(sin).toContain("Instagram @nextia.cl");
+    expect(sin).toContain("Instagram @next_ia.cl");
     expect(sin).not.toContain("canal habitual");
     expect(sin).not.toContain("formulario de cupos");
   });
@@ -78,7 +78,7 @@ describe("texto del programa de Cupos Fundadores", () => {
   it("mientras no exista /api/waitlist el formulario no se monta y la seccion dice «Inscripciones pronto»", () => {
     expect(cupos).not.toContain("FormularioWhitelist");
     expect(cupos).toContain("Inscripciones pronto");
-    expect(cupos).toContain("Instagram @nextia.cl");
+    expect(cupos).toContain('href="https://www.instagram.com/next_ia.cl/"');
   });
 
   it("el pie ya no llama demostracion local al formulario", () => {

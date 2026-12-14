@@ -42,7 +42,7 @@ export const PREGUNTAS: PreguntaPredefinida[] = [
     categoria: "Acceso",
     pregunta: "¿Cómo funcionan los 15 Cupos Fundadores y la lista de espera?",
     respuesta:
-      "Son 15 cupos de acceso anticipado, con implementación asistida, tarifa congelada, acceso directo al equipo de arquitectura y una auditoría inicial de procesos. Las inscripciones desde esta página abren pronto. Por ahora escríbenos por Instagram @nextia.cl: el equipo de Hefesto revisa cada solicitud a mano y, si hay cupo, el primer paso es un diagnóstico de 15 minutos para definir el alcance y empezar desde el Intake.",
+      "Son 15 cupos de acceso anticipado, con implementación asistida, tarifa congelada, acceso directo al equipo de arquitectura y una auditoría inicial de procesos. Las inscripciones desde esta página abren pronto. Por ahora escríbenos por Instagram @next_ia.cl: el equipo de Hefesto revisa cada solicitud a mano y, si hay cupo, el primer paso es un diagnóstico de 15 minutos para definir el alcance y empezar desde el Intake.",
     palabrasClave: [
       "cupos",
       "fundadores",
@@ -352,7 +352,7 @@ export function encuentraRespuesta(
 
 /** Respuesta para cuando no hay coincidencia: honesta, y con opciones. */
 export const RESPUESTA_SIN_COINCIDENCIA =
-  "No encontré una respuesta exacta a eso. Estas son las preguntas que mejor puedo responder ahora mismo; si tu caso es otro, por ahora escríbenos por Instagram @nextia.cl y lo revisamos a mano.";
+  "No encontré una respuesta exacta a eso. Estas son las preguntas que mejor puedo responder ahora mismo; si tu caso es otro, por ahora escríbenos por Instagram @next_ia.cl y lo revisamos a mano.";
 
 /** Categorías disponibles, en el orden en que se agrupan los chips rápidos. */
 export const CATEGORIAS: string[] = [...new Set(PREGUNTAS.map((p) => p.categoria))];
