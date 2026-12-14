@@ -3,7 +3,7 @@
  *
  * Este archivo es la FUENTE LOCALIZABLE del chatbot: para cambiar el copy del
  * asistente hay que tocar acá y nada más. Las respuestas son deliberadamente
- * conservative: describen lo que la plataforma es y lo que hace hoy, sin
+ * conservadoras: describen lo que la plataforma es y lo que hace hoy, sin
  * prometer plazos, precios ni resultados que el código no sostenga.
  *
  * `palabrasClave` alimentan el matcher local (`encuentraRespuesta`): frases o
@@ -42,7 +42,7 @@ export const PREGUNTAS: PreguntaPredefinida[] = [
     categoria: "Acceso",
     pregunta: "¿Cómo funcionan los 15 Cupos Fundadores y la lista de espera?",
     respuesta:
-      "Son 15 cupos de acceso anticipado. Dejas tus datos en la lista de espera de esta página y el equipo de Hefesto revisa la solicitud a mano. Si hay cupo, te contactamos para definir el alcance y starting el trabajo desde el Intake. El formulario de esta página es una demostración local: no envía datos a ningún servidor todavía, así que hay que contactarnos por el canal habitual.",
+      "Son 15 cupos de acceso anticipado, con implementación asistida, tarifa congelada, acceso directo al equipo de arquitectura y una auditoría inicial de procesos. Cuando la lista de espera esté activa, el equipo de Hefesto revisará cada solicitud a mano y, si hay cupo, el primer paso es un diagnóstico de 15 minutos para definir el alcance y empezar desde el Intake. El formulario de esta página es una demostración local: no envía datos a ningún servidor todavía, así que hay que contactarnos por el canal habitual.",
     palabrasClave: [
       "cupos",
       "fundadores",
@@ -352,7 +352,7 @@ export function encuentraRespuesta(
 
 /** Respuesta para cuando no hay coincidencia: honesta, y con opciones. */
 export const RESPUESTA_SIN_COINCIDENCIA =
-  "No encontré una respuesta exacta a eso. Estas son las preguntas que mejor puedo responder ahora mismo; si tu caso es otro, cuéntanoslo por el formulario de cupos y lo revisamos a mano.";
+  "No encontré una respuesta exacta a eso. Estas son las preguntas que mejor puedo responder ahora mismo; si tu caso es otro, contáctanos por el canal habitual y lo revisamos a mano.";
 
 /** Categorías disponibles, en el orden en que se agrupan los chips rápidos. */
 export const CATEGORIAS: string[] = [...new Set(PREGUNTAS.map((p) => p.categoria))];
