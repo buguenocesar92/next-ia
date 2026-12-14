@@ -31,20 +31,20 @@ export default function CuposDisponibles() {
   return (
     <dl className="mt-3 grid grid-cols-3 gap-4 text-center">
       <div>
-        <dt className="text-[11.5px] text-hf-muted">Cupos</dt>
-        <dd className="hf-num mt-1 text-[22px] font-bold text-hf-text">
+        <dt className="text-[13px] text-hf-muted">Cupos</dt>
+        <dd className="mt-1 font-mono text-[22px] tabular-nums text-hf-text">
           {cupos?.total ?? 15}
         </dd>
       </div>
       <div>
-        <dt className="text-[11.5px] text-hf-muted">Confirmados</dt>
-        <dd className="hf-num mt-1 text-[22px] font-bold text-hf-text">
+        <dt className="text-[13px] text-hf-muted">Confirmados</dt>
+        <dd className="mt-1 font-mono text-[22px] tabular-nums text-hf-text">
           {cupos?.used ?? "—"}
         </dd>
       </div>
       <div>
-        <dt className="text-[11.5px] text-hf-muted">Disponibles</dt>
-        <dd className="hf-num mt-1 text-[22px] font-bold text-hf-text">
+        <dt className="text-[13px] text-hf-muted">Disponibles</dt>
+        <dd className="mt-1 font-mono text-[22px] tabular-nums text-hf-text">
           {cupos?.available ?? "—"}
         </dd>
       </div>

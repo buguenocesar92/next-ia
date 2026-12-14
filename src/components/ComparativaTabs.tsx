@@ -9,25 +9,28 @@ import { COMPARATIVA } from "@/data/comparativa";
  * este componente en el HTML estático: la tabla está en el código de la página
  * aunque el JavaScript no llegue a cargar.
  */
+const PESTANA =
+  "min-h-[44px] rounded-[8px] px-4 py-2 text-[14px] text-hf-text-2 data-[state=active]:bg-hf-surface-2 data-[state=active]:text-hf-text data-[state=active]:shadow-[inset_0_-3px_0_var(--hf-accent)] dark:data-[state=active]:bg-hf-surface-2";
+
 export default function ComparativaTabs() {
   return (
     <Tabs defaultValue="comparativa" className="w-full">
-      <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-[var(--hf-radius-sm)] border border-hf-border bg-hf-surface p-1">
+      <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-[12px] border border-hf-line bg-hf-bg-deep p-1 group-data-horizontal/tabs:h-auto">
         <TabsTrigger
           value="comparativa"
-          className="min-h-[40px] rounded-[6px] px-3 py-2 text-[13px] data-[state=active]:bg-hf-accent data-[state=active]:text-hf-on-accent"
+          className={PESTANA}
         >
           Antes vs. Después
         </TabsTrigger>
         <TabsTrigger
           value="medicion"
-          className="min-h-[40px] rounded-[6px] px-3 py-2 text-[13px] data-[state=active]:bg-hf-accent data-[state=active]:text-hf-on-accent"
+          className={PESTANA}
         >
           Cómo se mide
         </TabsTrigger>
         <TabsTrigger
           value="limites"
-          className="min-h-[40px] rounded-[6px] px-3 py-2 text-[13px] data-[state=active]:bg-hf-accent data-[state=active]:text-hf-on-accent"
+          className={PESTANA}
         >
           Qué no prometemos
         </TabsTrigger>
@@ -35,14 +38,14 @@ export default function ComparativaTabs() {
 
       <TabsContent value="comparativa" className="mt-6">
         {/* Tabla en escritorio */}
-        <div className="hidden overflow-hidden rounded-[var(--hf-radius-lg)] border border-hf-border md:block">
+        <div className="hidden overflow-hidden rounded-[var(--hf-radius-lg)] border border-hf-line md:block">
           <table className="w-full border-collapse text-left text-[13.5px]">
             <caption className="sr-only">
               Comparativa entre el estado actual auditado y el estado después de
               la transformación, por dimensión.
             </caption>
             <thead>
-              <tr className="bg-hf-surface-2">
+              <tr className="bg-hf-bg-deep">
                 <th scope="col" className="px-4 py-3 text-[12px] font-bold tracking-wide text-hf-text uppercase">
                   Dimensión
                 </th>
@@ -56,8 +59,8 @@ export default function ComparativaTabs() {
             </thead>
             <tbody>
               {COMPARATIVA.map((fila) => (
-                <tr key={fila.dimension} className="border-t border-hf-border align-top">
-                  <th scope="row" className="px-4 py-3.5 font-semibold text-hf-text">
+                <tr key={fila.dimension} className="border-t border-hf-line align-top">
+                  <th scope="row" className="px-4 py-3.5 font-display text-[18px] font-bold text-hf-text">
                     {fila.dimension}
                   </th>
                   <td className="px-4 py-3.5 leading-relaxed text-hf-muted">{fila.antes}</td>
@@ -73,7 +76,7 @@ export default function ComparativaTabs() {
           {COMPARATIVA.map((fila) => (
             <li
               key={fila.dimension}
-              className="rounded-[var(--hf-radius-lg)] border border-hf-border bg-hf-surface p-4"
+              className="rounded-[var(--hf-radius-lg)] border border-hf-line bg-hf-surface p-4"
             >
               <h3 className="text-[14px] font-bold text-hf-text">{fila.dimension}</h3>
               <p className="mt-3 text-[12px] font-bold tracking-wide text-hf-muted uppercase">
@@ -94,7 +97,7 @@ export default function ComparativaTabs() {
           {COMPARATIVA.map((fila) => (
             <li
               key={fila.dimension}
-              className="rounded-[var(--hf-radius-lg)] border border-hf-border bg-hf-surface p-4"
+              className="rounded-[var(--hf-radius-lg)] border border-hf-line bg-hf-surface p-4"
             >
               <p className="flex items-center gap-2 text-[13.5px] font-bold text-hf-text">
                 <span className="rounded-full border border-hf-ia px-2 py-0.5 text-[11px] font-bold text-hf-ia">
@@ -110,7 +113,7 @@ export default function ComparativaTabs() {
 
       <TabsContent value="limites" className="mt-6">
         <div className="grid gap-4 md:grid-cols-3">
-          <article className="rounded-[var(--hf-radius-lg)] border border-hf-border bg-hf-surface p-5">
+          <article className="rounded-[var(--hf-radius-lg)] border border-hf-line bg-hf-surface p-5">
             <h3 className="text-[14px] font-bold text-hf-text">No hay porcentajes</h3>
             <p className="mt-2 text-[13.5px] leading-relaxed text-hf-muted">
               Un «-70 % de horas» sin medición propia es marketing. Publicamos el
@@ -118,7 +121,7 @@ export default function ComparativaTabs() {
               caso.
             </p>
           </article>
-          <article className="rounded-[var(--hf-radius-lg)] border border-hf-border bg-hf-surface p-5">
+          <article className="rounded-[var(--hf-radius-lg)] border border-hf-line bg-hf-surface p-5">
             <h3 className="text-[14px] font-bold text-hf-text">Sin promesas de plazo</h3>
             <p className="mt-2 text-[13.5px] leading-relaxed text-hf-muted">
               La duración depende del proceso y de qué tan accesible está la
@@ -126,7 +129,7 @@ export default function ComparativaTabs() {
               números a la vista.
             </p>
           </article>
-          <article className="rounded-[var(--hf-radius-lg)] border border-hf-border bg-hf-surface p-5">
+          <article className="rounded-[var(--hf-radius-lg)] border border-hf-line bg-hf-surface p-5">
             <h3 className="text-[14px] font-bold text-hf-text">Arquitectura ≠ producto listo</h3>
             <p className="mt-2 text-[13.5px] leading-relaxed text-hf-muted">
               La arquitectura es el diseño de la plataforma. Lo que opera hoy en
