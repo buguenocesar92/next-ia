@@ -15,33 +15,27 @@ const enlaces = [
 <header
   class="sticky top-0 z-50 border-b border-hf-border bg-hf-bg/95"
 >
-  <FranjaMarca class="hidden md:flex" />
+  <FranjaMarca />
   <div
-    class="mx-auto flex w-full max-w-6xl items-center gap-4 px-4 py-3 sm:px-6"
+    class="mx-auto flex w-full max-w-[1280px] items-center gap-4 px-5 py-2.5 sm:px-10"
   >
     <a
       href="#contenido"
       class="flex shrink-0 items-center gap-2.5 rounded-[var(--hf-radius-sm)] no-underline"
     >
-      <Monograma lado={32} decorativo />
-      <span class="flex flex-col leading-none">
-        <span class="text-[15px] font-bold tracking-tight text-hf-text"
-          >Next-IA</span
-        >
-        <span class="mt-1 text-[10.5px] font-medium tracking-wide text-hf-muted"
-          >Powered by Hefesto</span
-        >
-      </span>
+      <Monograma lado={34} decorativo />
+      <span class="nx-h3 text-[20px] text-hf-text">Next-IA</span>
+      <span class="hidden text-[13px] text-hf-muted sm:inline">Powered by Hefesto</span>
     </a>
 
-    <nav aria-label="Secciones" class="ml-auto hidden md:block">
+    <nav aria-label="Secciones" class="ml-auto hidden lg:block">
       <ul class="flex items-center gap-1">
         {
           enlaces.map((enlace) => (
             <li>
               <a
                 href={enlace.href}
-                class="inline-flex min-h-[44px] items-center rounded-[var(--hf-radius-sm)] px-3 text-[13px] font-medium text-hf-muted no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-surface hover:text-hf-text"
+                class="inline-flex min-h-[44px] items-center rounded-[var(--hf-radius-sm)] px-3 text-[14.5px] text-hf-text-soft no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-surface hover:text-hf-text"
               >
                 {enlace.texto}
               </a>
@@ -53,7 +47,7 @@ const enlaces = [
 
     <a
       href="#cupos"
-      class="ml-auto inline-flex min-h-[44px] items-center justify-center rounded-[var(--hf-radius-sm)] bg-hf-accent px-4 text-[13px] font-bold text-hf-on-accent no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-accent-strong md:ml-0"
+      class="ml-auto inline-flex min-h-[44px] items-center justify-center rounded-[var(--hf-radius)] bg-hf-accent px-[18px] text-[14.5px] font-bold text-hf-on-accent no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-accent-strong lg:ml-0"
     >
       Solicitar un cupo
     </a>

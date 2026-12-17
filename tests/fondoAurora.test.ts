@@ -72,3 +72,17 @@ describe("Hero: halos con parallax sin filter", () => {
     }
   });
 });
+
+/**
+ * La capa de aurora es decoración de fondo: si va por encima del contenido
+ * (z-index positivo), sus anillos y su grano se pintan sobre la banda naranja
+ * y el pie de página, que se ven lavados.
+ */
+describe("FondoAurora: detrás del contenido", () => {
+  it("la capa fija usa un z-index negativo", () => {
+    const raiz = componente.match(/<div\s+data-fondo-aurora[^>]*>/)?.[0] ?? "";
+    expect(raiz).toMatch(/\bfixed\b/);
+    expect(raiz).toMatch(/(^|\s)-z-10(\s|")/);
+    expect(raiz).not.toMatch(/(^|\s)z-10(\s|")/);
+  });
+});

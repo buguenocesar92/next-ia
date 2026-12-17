@@ -13,17 +13,19 @@
   · sólo tokens: el color sale de `--hf-accent` y `--hf-ia`, nunca de un
     literal.
 
-  Nota de capa: las secciones de la landing llevan fondo opaco, así que una
-  capa detrás de ellas no se vería. Va por encima (z-10) con opacidad baja y
-  `pointer-events-none`: sólo añade luz al ambiente, sin tocar el contenido.
-  El encabezado (z-50) y el diálogo del asistente quedan por encima.
+  Nota de capa: va DETRÁS del contenido (`-z-10`). Antes iba por encima
+  (z-10) y sus anillos y su grano se pintaban sobre la banda naranja y el pie
+  de página, que se veían lavados, casi transparentes. Ahora la luz sólo se
+  ve donde la sección no tiene fondo propio (hero, cifras, presentación) y
+  las secciones opacas la tapan, como en el diseño «Instrumento». El fondo
+  de `body` se propaga al lienzo, así que la capa sigue sobre ese color.
 */
 ---
 
 <div
   data-fondo-aurora
   aria-hidden="true"
-  class="pointer-events-none fixed inset-0 z-10 overflow-hidden"
+  class="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
 >
   {/* Aurora: el SVG ya trae las dos manchas de luz, en naranja y cian. */}
   <div

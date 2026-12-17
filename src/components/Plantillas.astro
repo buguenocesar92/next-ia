@@ -16,19 +16,19 @@ const rubros = [...new Set(plantillas.map((p) => p.r))].map((rubro) => ({
 ---
 
 <section id="plantillas" class="relative border-b border-hf-border bg-hf-bg">
-  <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+  <div class="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-10 sm:py-24">
     <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
       <div class="max-w-3xl">
         <p class="text-[12px] font-bold tracking-[0.16em] text-hf-ia uppercase" data-reveal>
           Plantillas
         </p>
         <h2
-          class="mt-3 text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold text-hf-text"
+          class="mt-4 nx-h2 text-hf-text"
           data-reveal
         >
           {plantillas.length} plantillas para partir con tu rubro
         </h2>
-        <p class="mt-4 text-[15.5px] leading-relaxed text-hf-muted" data-reveal>
+        <p class="mt-6 nx-lede" data-reveal>
           Sitios listos para adaptar sobre proyectos mantenidos por su comunidad:
           WordPress, WooCommerce, Moodle, Odoo y un sistema de reservas. Abre la
           demo de tu rubro y dinos qué cambiarías.
