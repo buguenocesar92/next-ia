@@ -5,7 +5,13 @@ import FranjaMarca from "./FranjaMarca.astro";
 const anio = new Date().getFullYear();
 ---
 
-<footer class="border-t border-hf-border bg-hf-bg">
+{/*
+  `relative` a propósito: el fondo de vídeo del hero es `fixed` y vive en el
+  contexto de apilamiento del hero (`relative isolate`), que se pinta encima de
+  todo bloque sin posicionar. Sin `relative`, el vídeo tapaba el pie entero
+  (fondo y texto) y el pie se veía transparente. Las secciones ya lo llevan.
+*/}
+<footer class="relative border-t border-hf-border bg-hf-bg">
   <FranjaMarca />
   <div
     class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6"
