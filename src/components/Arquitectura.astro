@@ -53,29 +53,30 @@ const franja: Record<string, string> = {
       class="mt-6 overflow-x-auto rounded-[var(--hf-radius-lg)] border border-hf-surface-3 bg-hf-bg"
       data-reveal
     >
-      <table class="w-full min-w-[860px] border-collapse text-[15px]">
+      <table role="table" class="nx-capas w-full border-collapse text-[15px] md:min-w-[860px]">
         <caption class="sr-only">Las ocho capas de Next-IA, con su stack y su estado</caption>
-        <thead>
-          <tr class="text-left text-[13px] text-hf-muted">
-            <th scope="col" class="py-3.5 pr-4 pl-6 font-semibold">Capa</th>
-            <th scope="col" class="px-4 py-3.5 font-semibold">Qué resuelve</th>
-            <th scope="col" class="px-4 py-3.5 font-semibold">Stack</th>
-            <th scope="col" class="py-3.5 pr-6 pl-4 font-semibold">Estado</th>
+        <thead role="rowgroup">
+          <tr role="row" class="text-left text-[13px] text-hf-muted">
+            <th role="columnheader" scope="col" class="py-3.5 pr-4 pl-6 font-semibold">Capa</th>
+            <th role="columnheader" scope="col" class="px-4 py-3.5 font-semibold">Qué resuelve</th>
+            <th role="columnheader" scope="col" class="px-4 py-3.5 font-semibold">Stack</th>
+            <th role="columnheader" scope="col" class="py-3.5 pr-6 pl-4 font-semibold">Estado</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {
             CAPAS.map((capa) => (
               <tr
+                role="row"
                 class="border-t border-hf-surface-2 align-top"
                 style={`box-shadow: inset 4px 0 0 ${franja[capa.estado]}`}
                 data-capa={capa.id}
               >
-                <th scope="row" class="py-4 pr-4 pl-6 text-left whitespace-nowrap">
+                <th role="rowheader" scope="row" class="py-4 pr-4 pl-6 text-left whitespace-nowrap">
                   <span class="hf-num mr-3 font-normal text-hf-muted">{capa.numero}</span>
                   <span class="nx-h3 text-[19px] text-hf-text">{capa.nombre}</span>
                 </th>
-                <td class="p-4 leading-[1.45] text-hf-text-soft">
+                <td role="cell" class="p-4 leading-[1.45] text-hf-text-soft">
                   {capa.resumen}
                   <details class="group mt-2">
                     <summary class="inline-flex min-h-[32px] cursor-pointer items-center text-[13.5px] font-semibold text-hf-ia-strong">
@@ -86,8 +87,8 @@ const franja: Record<string, string> = {
                     </p>
                   </details>
                 </td>
-                <td class="hf-num p-4 text-[13.5px] text-hf-muted">{capa.stack.join(" · ")}</td>
-                <td class="py-4 pr-6 pl-4 text-[14px] whitespace-nowrap text-hf-text">
+                <td role="cell" class="hf-num p-4 text-[13.5px] text-hf-muted" data-etiqueta="Stack">{capa.stack.join(" · ")}</td>
+                <td role="cell" class="py-4 pr-6 pl-4 text-[14px] whitespace-nowrap text-hf-text" data-etiqueta="Estado">
                   {ETIQUETAS_ESTADO[capa.estado]}
                 </td>
               </tr>
@@ -98,3 +99,44 @@ const franja: Record<string, string> = {
     </div>
   </div>
 </section>
+
+<style>
+  /* En pantallas angostas la tabla de cuatro columnas obligaba a desplazar
+     de lado y escondía el stack y el estado. Bajo `md` cada capa pasa a ser
+     una tarjeta: nombre, qué resuelve, y luego stack y estado con su
+     etiqueta. Los `role` explícitos mantienen la semántica de tabla aunque
+     cambie el `display`. */
+  @media (max-width: 47.99rem) {
+    .nx-capas thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .nx-capas tbody,
+    .nx-capas tr,
+    .nx-capas th,
+    .nx-capas td {
+      display: block;
+    }
+    .nx-capas tr {
+      padding: 1rem 1.25rem 1.1rem 1.5rem;
+    }
+    .nx-capas tbody th,
+    .nx-capas tbody td {
+      padding: 0;
+      white-space: normal;
+    }
+    .nx-capas tbody td {
+      margin-top: 0.5rem;
+    }
+    .nx-capas td[data-etiqueta]::before {
+      content: attr(data-etiqueta) ": ";
+      font-family: var(--hf-font-sans);
+      font-weight: 600;
+      color: var(--hf-text);
+    }
+  }
+</style>

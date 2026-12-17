@@ -322,7 +322,9 @@
     font-weight: 800;
     font-size: clamp(5rem, 12.5vw, 11rem);
     line-height: 0.84;
-    letter-spacing: -0.055em;
+    /* -0.055em juntaba las letras al punto de tocarse (la «t» con el
+       guion y la «N» con la «e»); -0.035em mantiene el bloque compacto. */
+    letter-spacing: -0.035em;
     font-variation-settings: "wdth" 82;
   }
 
