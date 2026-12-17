@@ -1,0 +1,78 @@
+---
+/*
+ * La cara de Next-IA: el video de presentación de César (diciembre de 2026).
+ *
+ * · `preload="none"` y póster local: el archivo (≈2 MB) no entra en la carga
+ *   inicial; se descarga sólo cuando el visitante pulsa reproducir;
+ * · sin `autoplay`: tiene voz, así que parte únicamente cuando el visitante lo
+ *   pide, con los controles nativos del navegador (accesibles por teclado);
+ * · WebM (VP9 + Opus) primero y MP4 (H.264 + AAC) de respaldo, 392×632.
+ */
+---
+
+<section
+  id="presentacion"
+  aria-labelledby="presentacion-titulo"
+  class="relative border-t border-hf-surface-3 bg-hf-bg"
+>
+  <div
+    class="mx-auto grid w-full max-w-[1280px] items-center gap-12 px-5 py-20 sm:px-10 sm:py-24 lg:grid-cols-[1.1fr_0.9fr]"
+  >
+    <div>
+      <p class="text-[12px] font-bold tracking-[0.16em] text-hf-ia uppercase" data-reveal>
+        Next-IA en primera persona
+      </p>
+      <h2 id="presentacion-titulo" class="nx-h2 mt-4 text-hf-text" data-reveal>
+        Medio minuto para conocernos
+      </h2>
+      <p class="nx-lede mt-6 max-w-[52ch]" data-reveal>
+        Antes de las capas, los lenguajes y las etapas, la cara de Next-IA,
+        contada de frente. El video parte sólo cuando tú lo pides.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-reveal>
+        <a
+          href="#cupos"
+          class="inline-flex min-h-[52px] items-center justify-center rounded-[var(--hf-radius)] bg-hf-accent px-6 text-[15px] font-bold text-hf-on-accent no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-accent-strong"
+        >
+          Quiero un cupo fundador
+        </a>
+        <a
+          href="#arquitectura"
+          class="inline-flex min-h-[52px] items-center justify-center rounded-[var(--hf-radius)] border border-hf-border-3 bg-hf-surface px-6 text-[15px] font-semibold text-hf-text no-underline transition-colors duration-[var(--hf-dur)] hover:border-hf-accent"
+        >
+          Ver la arquitectura
+        </a>
+      </div>
+    </div>
+
+    <figure class="m-0 justify-self-center lg:justify-self-end" data-reveal>
+      <div
+        class="relative w-[min(100%,360px)] overflow-hidden rounded-[var(--hf-radius-xl)] border border-hf-surface-3 bg-hf-bg-figura shadow-[0_40px_120px_-50px_rgba(249,115,22,0.45)]"
+      >
+        <video
+          class="block aspect-[392/632] h-auto w-full bg-hf-bg-figura"
+          controls
+          playsinline
+          preload="none"
+          poster="/video/presentacion-poster.webp"
+          width="392"
+          height="632"
+          aria-label="Video de presentación de Next-IA"
+        >
+          <source src="/video/presentacion.webm" type="video/webm" />
+          <source src="/video/presentacion.mp4" type="video/mp4" />
+        </video>
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute top-3 left-3 size-[18px] border-t-2 border-l-2 border-hf-accent"></span>
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute top-3 right-3 size-[18px] border-t-2 border-r-2 border-hf-accent"></span>
+      </div>
+      <figcaption class="mt-3 flex items-center justify-between gap-3 font-mono text-[13px] text-hf-muted">
+        <span class="text-hf-text">Next-IA · presentación</span>
+        <span>0:31</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

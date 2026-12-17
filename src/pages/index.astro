@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import FondoAurora from "../components/FondoAurora.astro";
 import Hero from "../components/Hero.astro";
 import Cifras from "../components/Cifras.astro";
+import Presentacion from "../components/Presentacion.astro";
 import Arquitectura from "../components/Arquitectura.astro";
 import EscenaFrontera from "../components/EscenaFrontera.astro";
 import CicloMigracion from "../components/CicloMigracion.astro";
@@ -29,6 +30,7 @@ import {
   <FondoAurora />
   <Hero />
   <Cifras />
+  <Presentacion />
   <Arquitectura />
   <EscenaFrontera />
   <CicloMigracion />
@@ -41,18 +43,18 @@ import {
   <BloqueCapacidad bloque={SEGURIDAD} />
 
   <section id="comparativa" class="relative border-b border-hf-border bg-hf-bg">
-    <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+    <div class="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-10 sm:py-24">
       <div class="max-w-3xl">
         <p class="text-[12px] font-bold tracking-[0.16em] text-hf-ia uppercase" data-reveal>
           Antes vs. Después
         </p>
         <h2
-          class="mt-3 text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold tracking-[-0.02em] text-hf-text"
+          class="mt-4 nx-h2 text-hf-text"
           data-reveal
         >
           Qué cambia, y cómo lo comprobamos
         </h2>
-        <p class="mt-4 text-[15.5px] leading-relaxed text-hf-muted" data-reveal>
+        <p class="mt-6 nx-lede" data-reveal>
           La comparación se hace en dos etapas y con la misma vara: en el Audit,
           contra el estado actual; en el Transform, contra la línea base que
           quedó registrada en el Intake.

@@ -102,6 +102,12 @@
     var(--hf-ia-700) 100%
   );
 
+  /* Rediseño «Instrumento» (dic. 2026): el fondo hondo de las secciones de
+     contraste, el texto secundario claro y el fondo del marco del núcleo. */
+  --hf-bg-deep: #0b1222;
+  --hf-text-soft: #cbd5e1; /* 12,04:1 contra el fondo */
+  --hf-bg-figura: #0a1020;
+
   --hf-focus: #f8fafc; /* 17,22:1 contra el fondo: el foco nunca se pierde */
   --hf-ring: 0 0 0 4px rgb(6 182 212 / 0.35);
 
@@ -138,6 +144,9 @@
 
   --color-hf-bg: var(--hf-bg);
   --color-hf-surface: var(--hf-surface);
+  --color-hf-bg-deep: var(--hf-bg-deep);
+  --color-hf-text-soft: var(--hf-text-soft);
+  --color-hf-bg-figura: var(--hf-bg-figura);
   --color-hf-surface-2: var(--hf-surface-2);
   --color-hf-surface-3: var(--hf-surface-3);
   --color-hf-text: var(--hf-text);
@@ -301,44 +310,51 @@
   outline-offset: 2px;
 }
 
-/* Velo del vídeo del hero: oscurece el bucle para que el texto cumpla 4,5:1
-   sobre su fotograma más claro (lo mide `tests/assetsLanding.test.ts`, caso 8). */
-[data-velo-hero] {
-  position: absolute;
-  inset: 0;
-  background-color: color-mix(in srgb, var(--hf-bg) 85%, transparent);
-}
-
-/* Deriva del fondo del hero: el vídeo hace su propio movimiento (el bucle),
-   y esta capa le añade un empuje lento, como una cámara que respira. Sólo
-   `transform`, que es lo que el compositor puede mover en GPU sin repintar.
-   La escala es CONSTANTE a propósito: el vídeo ya se reescala a cada
-   fotograma por `object-cover`, y animarla además hacía que el compositor
-   volviera a muestrear el fotograma entero en cada frame (el clic del hero
-   pasó de 136 ms a 216 ms). Animando sólo la traslación, el coste es nulo.
-   Con `prefers-reduced-motion: reduce` el vídeo no se reproduce (deja el
-   póster, `src/scripts/video.ts`) y la deriva se apaga también: el fondo
-   queda quieto. */
-@keyframes hf-deriva-fondo {
-  0% {
-    transform: scale(1.05) translate3d(0, 0, 0);
+/* ---------------------------------------------------------------------------
+   TIPOGRAFÍA DEL REDISEÑO «Instrumento» (propuesta de diciembre de 2026).
+   Titulares enormes en Bricolage Grotesque comprimida (eje `wdth`, que trae el
+   archivo `standard` de fontsource) y bajadas en el gris claro del rediseño.
+   En `@layer components` para que una utilidad de Tailwind las pueda pisar.
+--------------------------------------------------------------------------- */
+@layer components {
+  .nx-h1 {
+    font-family: var(--hf-font-heading);
+    font-weight: 800;
+    font-size: clamp(5rem, 12.5vw, 11rem);
+    line-height: 0.84;
+    letter-spacing: -0.055em;
+    font-variation-settings: "wdth" 82;
   }
-  50% {
-    transform: scale(1.05) translate3d(-1.2%, -0.9%, 0);
-  }
-  100% {
-    transform: scale(1.05) translate3d(0, 0, 0);
-  }
-}
 
-[data-fondo-video] {
-  animation: hf-deriva-fondo 38s ease-in-out infinite;
-  will-change: transform;
-}
+  .nx-h2 {
+    font-family: var(--hf-font-heading);
+    font-weight: 750;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-variation-settings: "wdth" 85;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-fondo-video] {
-    animation: none;
+  /* Variante más baja, para las secciones de dos columnas. */
+  .nx-h2-sm {
+    font-family: var(--hf-font-heading);
+    font-weight: 750;
+    font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-variation-settings: "wdth" 85;
+  }
+
+  .nx-h3 {
+    font-family: var(--hf-font-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .nx-lede {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--hf-text-soft);
   }
 }
 

@@ -20,6 +20,14 @@ export async function iniciarMovimiento(): Promise<void> {
     return;
   }
 
+  /* El núcleo del hero va por su cuenta: si otra pieza falla, el núcleo
+     sigue. Si falla él, el póster queda a la vista. */
+  void import("./nucleo3d")
+    .then((nucleo) => nucleo.iniciarNucleo())
+    .catch((error: unknown) => {
+      console.warn("[next-ia] el núcleo del hero no se pudo iniciar:", error);
+    });
+
   try {
     const [animaciones, interacciones, escena, video] = await Promise.all([
       import("./animaciones"),

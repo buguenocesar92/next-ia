@@ -1,238 +1,176 @@
 ---
-import Monograma from "./Monograma.astro";
-import { CAPAS } from "../data/capas";
-
-const hechos = [
-  { valor: "8 capas", texto: "de la experiencia al núcleo" },
-  { valor: "5 lenguajes", texto: "en una sola frontera" },
-  { valor: "4 etapas", texto: "Intake → Audit → Rescue → Transform" },
-  { valor: "15 cupos", texto: "de acceso anticipado" },
-];
+/*
+ * Hero del rediseño «Instrumento» (propuesta de diciembre de 2026).
+ *
+ * A la izquierda, el titular enorme y la propuesta de valor de siempre; a la
+ * derecha, el núcleo: un marco con el vídeo del núcleo, la escena 3D
+ * (`src/scripts/nucleo3d.ts`, Three.js + GSAP por `import()`) y su pie con el
+ * botón de pausa. Sin JavaScript o con movimiento reducido, el marco muestra el
+ * póster: la información está en el `<figcaption>`, no en el canvas.
+ *
+ * Ya no hay vídeo `fixed` de fondo: ese vídeo vivía en el contexto de
+ * apilamiento del hero y tapaba el pie de página.
+ */
 ---
 
 <section
   id="hero"
-  class="relative isolate overflow-hidden border-b border-hf-border bg-hf-bg"
+  aria-labelledby="hero-titulo"
+  class="relative isolate overflow-hidden bg-hf-bg"
 >
-  {/* Fondo: vídeo local en bucle con póster, velo, retícula y halos. El vídeo
-      (`public/video/hero-loop.*`, generado en este repo) no se descarga hasta
-      que `src/scripts/video.ts` lo reproduce (`preload="none"`); antes, y con
-      movimiento reducido, queda el póster. El velo (`[data-velo-hero]`,
-      `global.css`) oscurece el vídeo para que el texto cumpla 4,5:1.
-      La capa es `fixed`: el fondo queda FIJADO a la ventana y no se va con el
-      scroll, como un telón de fondo. `data-fondo-video` le da la deriva lenta
-      (`global.css`), que se apaga con `prefers-reduced-motion`.
-      Las tres capas con `data-parallax` tienen fuerzas distintas: el scroll
-      las desplaza a velocidad diferente y da profundidad. Sólo `transform`
-      (lo hace `src/scripts/animaciones.ts`). */}
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10">
-    <video
-      id="video-hero"
-      data-loop-cine
-      data-fondo-video
-      class="absolute inset-0 h-full w-full object-cover"
-      muted
-      loop
-      playsinline
-      preload="none"
-      poster="/video/hero-poster.webp"
-      aria-hidden="true"
-      tabindex="-1"
-      width="1280"
-      height="720"
-    >
-      <source src="/video/hero-loop.webm" type="video/webm" />
-      <source src="/video/hero-loop.mp4" type="video/mp4" />
-    </video>
-    <div data-velo-hero aria-hidden="true"></div>
+  {/* Dos halos de luz que el scroll desplaza a distinta velocidad
+      (`data-parallax`, `src/scripts/animaciones.ts`). Sólo `transform`, sin
+      `filter`: la suavidad la da el `radial-gradient`. */}
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
     <div
-      class="absolute inset-0 opacity-[0.45]"
-      data-parallax="0.1"
-      style="background-image:linear-gradient(to right, rgb(148 163 184 / 0.04) 1px, transparent 1px),linear-gradient(to bottom, rgb(148 163 184 / 0.04) 1px, transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%)"
+      class="absolute top-[-12rem] right-[-6rem] size-[760px] rounded-full opacity-60"
+      data-parallax="0.12"
+      style="background:radial-gradient(circle,color-mix(in srgb,var(--hf-ia) 14%,transparent) 0%,color-mix(in srgb,var(--hf-ia) 6%,transparent) 38%,transparent 70%)"
     >
     </div>
     <div
-      class="absolute -top-40 left-1/2 size-[680px] -translate-x-1/2 rounded-full opacity-30"
-      data-parallax="0.2"
-      style="background:radial-gradient(circle,color-mix(in srgb,var(--hf-ia) 4%,transparent) 0%,color-mix(in srgb,var(--hf-ia) 4%,transparent) 24%,color-mix(in srgb,var(--hf-ia) 3%,transparent) 48%,transparent 70%)"
-    >
-    </div>
-    <div
-      class="absolute top-32 -right-24 size-[520px] rounded-full opacity-26"
-      data-parallax="0.3"
-      style="background:radial-gradient(circle,color-mix(in srgb,var(--hf-accent) 5%,transparent) 0%,color-mix(in srgb,var(--hf-accent) 5%,transparent) 24%,color-mix(in srgb,var(--hf-accent) 3%,transparent) 48%,transparent 70%)"
+      class="absolute bottom-[-14rem] left-[-10rem] size-[620px] rounded-full opacity-50"
+      data-parallax="0.24"
+      style="background:radial-gradient(circle,color-mix(in srgb,var(--hf-accent) 10%,transparent) 0%,color-mix(in srgb,var(--hf-accent) 4%,transparent) 40%,transparent 70%)"
     >
     </div>
   </div>
 
   <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 bottom-0 h-40"
-    style="background:linear-gradient(to top,#0F172A 12%,rgba(15,23,42,0) 100%)"
+    class="mx-auto grid w-full max-w-[1280px] items-center gap-12 px-5 pt-12 pb-10 sm:px-10 sm:pt-14 lg:grid-cols-[1.08fr_0.92fr]"
   >
-  </div>
+    <div class="min-w-0">
+      <p
+        data-hero="1"
+        class="inline-flex items-center gap-2 rounded-full border border-hf-accent/55 bg-hf-accent/8 px-3 py-1 font-mono text-[12.5px] font-medium text-[#fdba74]"
+      >
+        <span class="inline-block size-[7px] rounded-full bg-hf-accent" aria-hidden="true"
+        ></span>
+        Acceso anticipado: 15 cupos fundadores
+      </p>
 
-  <div
-    class="mx-auto w-full max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28"
-  >
-    <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-      <div class="max-w-2xl">
-        <p
-          data-hero="1"
-          class="inline-flex items-center gap-2 rounded-full border border-hf-border bg-hf-surface/95 px-3.5 py-1.5 text-[12.5px] font-semibold text-hf-muted"
+      <h1 id="hero-titulo" class="nx-h1 mt-7 text-hf-text">Next-IA</h1>
+      <p
+        data-hero="2"
+        class="mt-4 flex items-center gap-3 text-[15px] font-semibold text-hf-ia"
+      >
+        <span class="inline-block h-0.5 w-10 bg-hf-accent" aria-hidden="true"></span>
+        Powered by Hefesto
+      </p>
+
+      <p
+        data-hero="3"
+        class="mt-8 max-w-[38ch] text-[clamp(1.125rem,1.7vw,1.4rem)] leading-[1.42] text-hf-text-soft"
+      >
+        De PyME a empresa sin fricción: un solo núcleo operativo con IA nativa, atención omnicanal,
+        automatización tributaria y financiera, datos aislados por cliente y privacidad por diseño
+        (Ley 21.719). Todo sobre una arquitectura <span class="text-hf-text">políglota</span> que no
+        depende de un solo lenguaje ni de una sola máquina.
+      </p>
+
+      <div data-hero="4" class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a
+          href="#cupos"
+          class="hf-cursor-magnetic inline-flex min-h-[54px] items-center justify-center rounded-[var(--hf-radius)] bg-hf-accent px-7 text-[16px] font-bold text-hf-on-accent no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-accent-strong"
         >
-          <span
-            class="inline-block size-1.5 rounded-full bg-hf-accent"
-            aria-hidden="true"></span>
-          Acceso anticipado: 15 cupos fundadores
-        </p>
-
-        <div class="mt-7 flex items-center gap-4">
-          <div data-hero="2"><Monograma lado={64} decorativo /></div>
-          <div>
-            <h1
-              class="hf-display text-[clamp(3.5rem,11vw,7.5rem)] text-hf-text"
-            >
-              Next-IA
-            </h1>
-            <p
-              class="mt-2 text-[13px] font-semibold tracking-[0.16em] text-hf-ia uppercase"
-            >
-              Powered by Hefesto
-            </p>
-          </div>
-        </div>
-
-        <p
-          data-hero="3"
-          class="mt-8 max-w-2xl text-[17px] leading-relaxed text-hf-muted sm:text-[19px]"
+          Quiero un cupo fundador
+        </a>
+        <button
+          type="button"
+          data-abrir-chat
+          class="hf-cursor-magnetic inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-[var(--hf-radius)] border border-hf-border-3 bg-hf-surface px-6 text-[16px] font-semibold text-hf-text transition-colors duration-[var(--hf-dur)] hover:border-hf-accent"
         >
-          De PyME a empresa sin fricción: un solo núcleo operativo con IA nativa, atención omnicanal,
-          automatización tributaria y financiera, datos aislados por cliente y privacidad por diseño
-          (Ley 21.719). Todo sobre una arquitectura <span class="text-hf-text">políglota</span> que no
-          depende de un solo lenguaje ni de una sola máquina.
-        </p>
-
-        <div
-          data-hero="4"
-          class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-        >
-          <a
-            href="#cupos"
-            class="hf-cursor-magnetic inline-flex min-h-[52px] items-center justify-center rounded-[var(--hf-radius)] bg-hf-accent px-7 text-[15px] font-bold text-hf-on-accent no-underline transition-colors duration-[var(--hf-dur)] hover:bg-hf-accent-strong"
+          <svg
+            class="size-[18px] text-hf-ia"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-            Quiero un cupo fundador
-          </a>
-          <button
-            type="button"
-            data-abrir-chat
-            class="hf-cursor-magnetic inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[var(--hf-radius)] border border-hf-border-3 bg-hf-surface px-7 text-[15px] font-semibold text-hf-text transition-colors duration-[var(--hf-dur)] hover:border-hf-accent hover:bg-hf-surface-2"
-          >
-            <svg
-              class="size-4 text-hf-ia"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            Hablar con el asistente
-          </button>
-        </div>
-
-        <p data-hero="5" class="mt-5 text-[13px] text-hf-muted">
-          Sin compromiso y sin llamadas de venta: primero levantamos tu proceso
-          y te decimos si Next-IA te sirve.
-        </p>
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          Hablar con el asistente
+        </button>
       </div>
 
-      {/*
-        Resumen de la arquitectura: el mapa de las ocho capas, de la experiencia
-        al núcleo. Es HTML estático (no espera a ninguna animación) y repite la
-        sección de arquitectura en versión de un vistazo.
-      */}
-      <figure class="hidden lg:block" data-hero="7" aria-labelledby="hero-mapa-titulo">
-        <div
-          class="rounded-[var(--hf-radius-lg)] border border-hf-border bg-hf-surface/90 p-6 shadow-[0_30px_80px_-40px_rgba(2,6,23,1)] backdrop-blur"
-        >
-          <figcaption
-            id="hero-mapa-titulo"
-            class="flex items-center justify-between border-b border-hf-border pb-4"
-          >
-            <span
-              class="text-[12px] font-bold tracking-[0.14em] text-hf-muted uppercase"
-            >
-              next-ia · mapa de capas
-            </span>
-            <span class="hf-num text-[12px] font-bold text-hf-accent">v6.7</span>
-          </figcaption>
-          <ol class="mt-4 space-y-px">
-            {
-              CAPAS.map((capa) => (
-                <li class="flex items-center gap-3 rounded-[6px] px-2 py-2 transition-colors duration-[var(--hf-dur)] hover:bg-hf-bg">
-                  <span class="hf-num w-6 shrink-0 text-[11.5px] font-bold text-hf-muted">
-                    {capa.numero}
-                  </span>
-                  <span class="w-28 shrink-0 text-[13px] font-semibold text-hf-text">
-                    {capa.nombre}
-                  </span>
-                  <span class="hf-num truncate text-[11.5px] text-hf-muted">
-                    {capa.stack.join(" · ")}
-                  </span>
-                </li>
-              ))
-            }
-          </ol>
-          <p
-            class="mt-4 border-t border-hf-border pt-4 text-[12px] leading-relaxed text-hf-muted"
-          >
-            Seis capas de código y dos de confianza. Cada lenguaje entra donde
-            rinde; la frontera se cruza por contratos, no por pegamentos.
-          </p>
-        </div>
-      </figure>
-
-      <dl
-        data-hero="6"
-        class="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-hf-border pt-10 lg:col-span-2 lg:grid-cols-4"
-      >
-        {
-          hechos.map((hecho) => (
-            <div>
-              <dt class="text-[12px] font-semibold tracking-[0.12em] text-hf-muted uppercase">
-                {hecho.valor}
-              </dt>
-              <dd class="mt-2 text-[13.5px] leading-relaxed text-hf-text">
-                {hecho.texto}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
+      <p data-hero="5" class="mt-5 max-w-[46ch] text-[14px] leading-normal text-hf-muted">
+        Sin compromiso y sin llamadas de venta: primero levantamos tu proceso y te decimos si
+        Next-IA te sirve.
+      </p>
     </div>
+
+    {/* El núcleo: el «instrumento» del rediseño. */}
+    <figure data-hero="6" aria-labelledby="nucleo-pie" class="relative m-0 min-w-0">
+      <div
+        data-nucleo
+        class="relative mx-auto aspect-[4/5] max-h-[680px] overflow-hidden rounded-[var(--hf-radius-xl)] border border-hf-surface-3 bg-hf-bg-figura shadow-[0_40px_120px_-50px_rgba(6,182,212,0.45)] lg:mr-0"
+      >
+        <video
+          id="video-nucleo"
+          class="absolute inset-0 h-full w-full object-cover transition-opacity duration-[var(--hf-dur-slow)]"
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster="/video/nucleo-poster.webp"
+          aria-hidden="true"
+          tabindex="-1"
+          width="960"
+          height="960"
+        >
+          <source src="/video/nucleo-loop.webm" type="video/webm" />
+          <source src="/video/nucleo-loop.mp4" type="video/mp4" />
+        </video>
+        <canvas aria-hidden="true" class="absolute inset-0 block h-full w-full"></canvas>
+
+        <span
+          aria-hidden="true"
+          class="absolute top-4 left-4 size-[22px] border-t-2 border-l-2 border-hf-accent"></span>
+        <span
+          aria-hidden="true"
+          class="absolute top-4 right-4 size-[22px] border-t-2 border-r-2 border-hf-accent"></span>
+        <span
+          aria-hidden="true"
+          class="absolute bottom-[80px] left-4 size-[22px] border-b-2 border-l-2 border-hf-ia"
+        ></span>
+        <span
+          aria-hidden="true"
+          class="absolute right-4 bottom-[80px] size-[22px] border-r-2 border-b-2 border-hf-ia"
+        ></span>
+
+        <figcaption
+          id="nucleo-pie"
+          class="absolute inset-x-0 bottom-0 flex min-h-[68px] items-center gap-3 border-t border-hf-surface-3 bg-hf-bg-figura/92 py-3 pr-3 pl-[18px] font-mono text-[13px]"
+        >
+          <span class="text-hf-text">Capa 05 · Núcleo</span>
+          <span class="hidden text-hf-muted sm:inline">Rust, WebAssembly y FFI</span>
+          <button
+            type="button"
+            hidden
+            aria-controls="video-nucleo"
+            data-pausa-nucleo
+            class="ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-hf-border-3 bg-hf-surface px-3.5 font-sans text-[13.5px] font-semibold text-hf-text"
+          >
+            Pausar
+          </button>
+        </figcaption>
+      </div>
+    </figure>
   </div>
-  <button
-    type="button"
-    hidden
-    aria-controls="video-hero"
-    aria-pressed="false"
-    data-pausa-video
-    class="absolute bottom-4 right-4 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--hf-radius)] border border-hf-border-3 bg-hf-surface px-4 text-[13px] font-semibold text-hf-text"
-  >
-    Pausar vídeo de fondo del inicio
-  </button>
 </section>
 
+<style>
+  /* Con la escena 3D en marcha, el canvas pinta el vídeo como textura: el
+     elemento <video> se oculta para no verlo dos veces. */
+  [data-nucleo="webgl"] video {
+    opacity: 0;
+  }
+</style>
+
 <script>
-  import { iniciarPausaVideo } from "../scripts/pausa-video";
-
-  iniciarPausaVideo();
-
   // Los CTA del hero abren el asistente, que es una isla React.
   document.querySelectorAll<HTMLButtonElement>("[data-abrir-chat]").forEach((boton) => {
     boton.addEventListener("click", () => {
