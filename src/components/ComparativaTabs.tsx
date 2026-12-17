@@ -12,7 +12,7 @@ import { COMPARATIVA } from "@/data/comparativa";
 export default function ComparativaTabs() {
   return (
     <Tabs defaultValue="comparativa" className="w-full">
-      <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-[var(--hf-radius-sm)] border border-hf-border bg-hf-surface p-1">
+      <TabsList className="group-data-horizontal/tabs:h-auto h-auto w-full flex-wrap justify-start gap-1 rounded-[var(--hf-radius-sm)] border border-hf-border bg-hf-surface p-1">
         <TabsTrigger
           value="comparativa"
           className="min-h-[40px] rounded-[6px] px-3 py-2 text-[13px] data-[state=active]:bg-hf-accent data-[state=active]:text-hf-on-accent"
