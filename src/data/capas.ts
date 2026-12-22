@@ -30,9 +30,9 @@ export const CAPAS: Capa[] = [
     numero: "01",
     nombre: "Experiencia",
     stack: ["Astro 7", "React 19", "Tauri v2"],
-    resumen: "Web rápida y clientes nativos de escritorio.",
+    resumen: "Web rápida y, próximamente, clientes nativos de escritorio.",
     detalle:
-      "Astro entrega la web en HTML y CSS, con JavaScript solo donde hace falta. React queda reservado para las islas que de verdad lo necesitan (chatbot, estado de los cupos, comparativa). Tauri v2 empaqueta la misma aplicación como cliente nativo, sin Electron: el binario pesa una fracción y no lleva un navegador entero adentro.",
+      "Astro entrega la web en HTML y CSS, con JavaScript solo donde hace falta. React queda reservado para las islas que de verdad lo necesitan (chatbot, estado de los cupos, comparativa). Próximamente, Tauri v2 empaquetará la misma aplicación como cliente nativo de escritorio, sin Electron.",
     estado: "arquitectura",
   },
   {
@@ -40,9 +40,9 @@ export const CAPAS: Capa[] = [
     numero: "02",
     nombre: "Operación",
     stack: ["Laravel", "PHP", "Filament 5"],
-    resumen: "El backoffice donde tu equipo trabaja todos los días.",
+    resumen: "El backoffice donde tu equipo trabajará todos los días.",
     detalle:
-      "Panel de gestión con Filament 5 sobre Laravel. Es donde vive la operación: altas, permisos, catálogos, configuración, revisión de propuestas de la IA y trazabilidad de cada acción. El equipo no aprende una interfaz nueva: usa el backoffice de siempre.",
+      "Panel de gestión con Filament 5 sobre Laravel, con permisos por rol. Hoy se usa para postulaciones, solicitudes y cotizaciones; la operación de cada empresa se construye sobre esa base, por proyecto. La revisión de propuestas de la IA viene próximamente.",
     estado: "arquitectura",
   },
   {
@@ -52,28 +52,28 @@ export const CAPAS: Capa[] = [
     stack: ["Python", "ETL", "scraping"],
     resumen: "ETL, scraping y automatizaciones por lotes.",
     detalle:
-      "La capa de trabajo pesado: extracción desde planillas y portales, limpieza, normalización e integración. Corre por lotes y fuera del camino crítico, así que un proceso largo nunca se interpone en la respuesta de una factura o un cobro.",
-    estado: "arquitectura",
+      "Próximamente. La capa de trabajo pesado: extracción desde planillas y portales, limpieza, normalización e integración. Correrá por lotes y fuera del camino crítico, para que un proceso largo no se interponga en la operación diaria. Hoy estas automatizaciones se construyen por proyecto.",
+    estado: "hoja-de-ruta",
   },
   {
     id: "servicios",
     numero: "04",
     nombre: "Servicios",
     stack: ["Rust", "Axum", "Tokio", "Durable Workflows"],
-    resumen: "Servicios que sobreviven a reinicios y a la concurrencia.",
+    resumen: "Servicios que sobrevivirán a reinicios y a la concurrencia.",
     detalle:
-      "Laravel Rust (`services-rs`): HTTP con Axum, concurrencia con Tokio, procesos de larga duración con Durable Workflows y tiempo real con Reverb Rust. Si el proceso se corta a mitad, el flujo continúa donde estaba en vez de empezar de cero.",
+      "Próximamente. Laravel Rust (`services-rs`): HTTP con Axum, concurrencia con Tokio, procesos de larga duración con Durable Workflows y tiempo real con Reverb Rust. Si un proceso se corta a mitad, el flujo continuará donde estaba en vez de empezar de cero.",
     estado: "hoja-de-ruta",
   },
   {
     id: "nucleo",
     numero: "05",
     nombre: "Núcleo",
-    stack: ["Rust", "WebAssembly", "FFI"],
-    resumen: "Memory-Safe: la lógica que todos comparten, en un solo lugar.",
+    stack: ["Rust", "WebAssembly"],
+    resumen: "Memory-Safe: la lógica que todos compartirán, en un solo lugar.",
     detalle:
-      "`hefesto-core-rs` es el núcleo soberano: se compila a nativo, se expone por FFI a PHP y por WebAssembly al navegador. Sin Electron y sin interpretadores. El mismo cálculo de RUT, IVA, tipos de DTE y cuadratura corre en el servidor y en el cliente, con los mismos vectores de prueba en los dos lados.",
-    estado: "arquitectura",
+      "Próximamente en Next-IA. `hefesto-core-rs` es la biblioteca de Hefesto para cálculos de RUT, IVA, tipos de documento y cuadratura. Está escrita en Rust; una parte también se compila a WebAssembly para el navegador. Tiene casos de prueba compartidos entre Rust, WebAssembly y PHP.",
+    estado: "hoja-de-ruta",
   },
   {
     id: "borde",
@@ -82,27 +82,27 @@ export const CAPAS: Capa[] = [
     stack: ["Go", "gateway-go", "outbox"],
     resumen: "Control plane, gateway y outbox en la puerta de entrada.",
     detalle:
-      "`gateway-go` es el borde: el control plane, el gateway que autentica y aplica límites, y el patrón outbox para que un evento publicado llegue a destino sin perderse entre servicios. Go es el lenguaje adecuado en la puerta: coste predecible, despliegue trivial y un binario que arranca en milisegundos.",
-    estado: "arquitectura",
+      "Próximamente. `gateway-go` será el borde: el control plane, el gateway que autentica y aplica límites, y el patrón outbox para que un evento publicado llegue a destino sin perderse entre servicios.",
+    estado: "hoja-de-ruta",
   },
   {
     id: "canales",
     numero: "07",
     nombre: "Canales",
-    stack: ["hefesto-hermes", "WhatsApp Cloud API", "correo"],
-    resumen: "Mensajería omnicanal y correo corporativo que sí llega.",
+    stack: ["WhatsApp Cloud API", "correo"],
+    resumen: "Correo corporativo que sí llega y, próximamente, mensajería omnicanal.",
     detalle:
-      "`hefesto-hermes` habla con tu cliente por WhatsApp Business Cloud API y con tu equipo por correo transaccional, con webhooks firmados en la entrada. Incluye el diagnóstico del correo corporativo (MX, SPF, DKIM, DMARC), la recomendación de proveedor y la migración sin pérdida de correo.",
+      "Próximamente, mensajería con tus clientes por WhatsApp Business Cloud API y con tu equipo por correo: hoy se construye por proyecto. El diagnóstico del correo corporativo (MX, SPF, DKIM, DMARC), la recomendación de proveedor y la migración ya se hacen como servicio.",
     estado: "por-etapas",
   },
   {
     id: "confianza",
     numero: "08",
     nombre: "Confianza",
-    stack: ["PostgreSQL", "RLS", "Argon2id", "AES-256-GCM"],
-    resumen: "Aislamiento, cifrado, trazabilidad y conectividad abierta.",
+    stack: ["PostgreSQL", "Laravel"],
+    resumen: "Permisos y red privada hoy; aislamiento, auditoría y conectividad, próximamente.",
     detalle:
-      "Cada empresa es una frontera: aislamiento con `FORCE ROW LEVEL SECURITY` en PostgreSQL, hash Argon2id, cifrado AES-256-GCM, blind indexing y bitácora de auditoría. Y la misma plataforma se abre hacia afuera con servidores MCP, APIs REST y CLI, siempre bajo el mismo control de permisos y el mismo aislamiento multi-tenant.",
+      "Hoy: panel en red privada, permisos por rol y registro del consentimiento. Próximamente, cada empresa será una frontera en la base de datos, con cifrado de datos sensibles y bitácora de auditoría, y la plataforma se abrirá con servidores MCP, APIs REST y CLI bajo el mismo control de permisos. En cada proyecto se define según tus datos.",
     estado: "por-etapas",
   },
 ];

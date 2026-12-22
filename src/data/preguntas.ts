@@ -25,7 +25,7 @@ export const PREGUNTAS: PreguntaPredefinida[] = [
     categoria: "Plataforma",
     pregunta: "¿Qué es Next-IA y qué significa «Powered by Hefesto»?",
     respuesta:
-      "Next-IA es la plataforma comercial que Hefesto ofrece a PyMEs: una base de operación para sistemas internos, con backoffice, automatización con aprobación humana y una plataforma de datos. «Powered by Hefesto» quiere decir exactamente eso: la arquitectura y el equipo de Hefesto están detrás, y la marca propia es Next-IA.",
+      "Next-IA es la marca con la que Hefesto trabaja con PyMEs: sistemas internos a la medida del proceso real de cada empresa, con un backoffice para operar. Las automatizaciones se construyen por proyecto y una persona las aprueba. El trabajo avanza por etapas junto con cada cliente. «Powered by Hefesto» quiere decir que la arquitectura y el equipo de Hefesto están detrás.",
     palabrasClave: [
       "que es next ia",
       "next-ia",
@@ -80,7 +80,7 @@ export const PREGUNTAS: PreguntaPredefinida[] = [
     categoria: "Conectividad",
     pregunta: "¿Qué ofrecen con MCP, APIs y CLI?",
     respuesta:
-      "Tres superficies de integración sobre la misma plataforma: servidores MCP para que un asistente consulte los datos y proponga acciones (siempre con aprobación humana), APIs REST versionadas con autenticación explícita y límites por empresa, y una CLI para operar desde la terminal. Las tres comparten el mismo control de permisos y el mismo aislamiento multi-tenant: un permiso es un permiso en las tres puertas.",
+      "Próximamente: hoy Next-IA no ofrece servidores MCP, una API para clientes ni una CLI. Si tu proceso necesita conversar con otro sistema, la integración se evalúa y se cotiza dentro del proyecto. La regla de diseño ya está definida: cualquier puerta que se abra usará el mismo control de permisos que el panel.",
     palabrasClave: [
       "mcp",
       "api",
@@ -98,7 +98,7 @@ export const PREGUNTAS: PreguntaPredefinida[] = [
     categoria: "Operación",
     pregunta: "¿Cómo manejan DTE/SII, cobros y el pre-cálculo del F29?",
     respuesta:
-      "La facturación electrónica SII (DTE) se emite con folios y timbres, y el núcleo calcula RUT, IVA, tipos de documento y cuadratura de totales. Los cobros se hacen por Webpay, Flow, Khipu y Mercado Pago, con conciliación contra lo facturado. El pre-cálculo mensual de IVA y del F29 es una ayuda de trabajo revisable, con la trazabilidad de cómo se calculó cada cifra: la declaración la hace la persona a cargo, no el sistema.",
+      "Próximamente. Hoy Next-IA no emite boletas ni facturas electrónicas, no procesa cobros y no calcula el F29. La facturación electrónica está en desarrollo y todavía no está disponible. Mientras tanto, se emiten en el SII o en el sistema de facturación que ya usas, y conectar un medio de pago como Flow o Webpay se cotiza como integración a medida. La declaración de impuestos la hace siempre la persona a cargo.",
     palabrasClave: [
       "dte",
       "sii",
@@ -121,7 +121,7 @@ export const PREGUNTAS: PreguntaPredefinida[] = [
     categoria: "Confianza",
     pregunta: "¿Cómo protegen los datos y el aislamiento por empresa?",
     respuesta:
-      "El aislamiento por empresa se impone en la base, no en la aplicación: PostgreSQL con FORCE ROW LEVEL SECURITY, de modo que un error de consulta no cruza datos entre clientes. Encima van Argon2id para contraseñas, AES-256-GCM para datos sensibles, blind indexing para buscar sin exponer en claro, bitácora de auditoría de cada acceso y respaldos probados. La Ley 21.719 se aplica de verdad: minimización, base de licitud y pseudonimización antes de mandar algo a un servicio externo.",
+      "Al postular pedimos solo lo necesario para responderte y registramos tu consentimiento con su fecha. El panel donde se revisan las postulaciones no está abierto a internet: se entra por una red privada, con cuenta y permisos por rol. Las notas de seguimiento se guardan cifradas y la postulación no guarda tu dirección IP. En los sistemas que construimos, el aislamiento, el cifrado y la trazabilidad se definen con cada empresa según sus datos y la Ley 21.719.",
     palabrasClave: [
       "seguridad",
       "datos",
@@ -144,7 +144,7 @@ export const PREGUNTAS: PreguntaPredefinida[] = [
     categoria: "IA",
     pregunta: "¿Cómo funciona la aprobación humana en las automatizaciones?",
     respuesta:
-      "La IA extrae datos de documentos y planillas, propone qué hacer y se detiene. Un humano aprueba antes de ejecutar o publicar, y esa aprobación queda registrada con autor, hora y contenido. La IA no firma, no publica y no manda respuestas a tus clientes por su cuenta. Si una acción no tiene a alguien detrás que la pueda responder, no sale.",
+      "Es una regla de diseño de lo que construimos: la IA puede leer documentos y proponer qué hacer, pero una persona aprueba antes de ejecutar o publicar. La IA no firma, no publica y no responde a tus clientes por su cuenta. Qué se propone, quién aprueba y qué queda registrado se define con cada empresa antes de automatizar.",
     palabrasClave: [
       "aprobacion",
       "aprobacion humana",
@@ -185,7 +185,7 @@ export const PREGUNTAS: PreguntaPredefinida[] = [
     categoria: "Operación",
     pregunta: "¿Cómo se levanta un proceso? (Intake)",
     respuesta:
-      "Por captura guiada: se conversa con el equipo, se ingieren las planillas y documentos que ya usan (Excel, CSV, PDF) y se levanta una bitácora por WhatsApp que queda versionada junto al proceso. De ahí salen especificaciones y esquemas de datos, que se revisan con el cliente antes de programar una línea.",
+      "Por captura guiada: se conversa con el equipo y se revisan las planillas y documentos que ya usan (Excel, CSV, PDF). De ahí salen especificaciones y esquemas de datos, que se revisan con el cliente antes de programar una línea.",
     palabrasClave: [
       "intake",
       "levantar",
@@ -247,7 +247,7 @@ export const PREGUNTAS: PreguntaPredefinida[] = [
     categoria: "Plataforma",
     pregunta: "¿Qué aporta el núcleo en Rust y WebAssembly?",
     respuesta:
-      "hefesto-core-rs es el núcleo soberano: se compila a nativo, se expone por FFI a PHP y por WebAssembly al navegador, sin Electron y sin interpretadores. El mismo cálculo de RUT, IVA, tipos de DTE y cuadratura corre en el servidor y en el cliente con los mismos vectores de prueba en los dos lados. Garantías de memoria donde antes había un lenguaje dinámico: es la diferencia entre un cálculo que no puede corromper memoria y uno que sí puede.",
+      "Es la biblioteca de Hefesto para cálculos de RUT, IVA, tipos de documento y cuadratura. Está escrita en Rust; una parte, que incluye RUT e IVA, también se compila a WebAssembly para el navegador. Tiene casos de prueba compartidos entre Rust, WebAssembly y PHP. Próximamente en Next-IA: hoy todavía no lo usa en ejecución y se incorpora a un proyecto cuando el proceso lo necesita.",
     palabrasClave: [
       "nucleo",
       "rust",
@@ -266,7 +266,7 @@ export const PREGUNTAS: PreguntaPredefinida[] = [
     categoria: "Conectividad",
     pregunta: "¿Cómo funciona la mensajería omnicanal y el backoffice?",
     respuesta:
-      "hefesto-hermes conversa con tus clientes por WhatsApp Business Cloud API y con tu equipo por correo transaccional, con webhooks firmados en la entrada: un payload sin firma válida se rechaza. El backoffice es Filament 5 sobre Laravel, que es donde el equipo opera: altas, permisos, catálogos, revisión de propuestas de la IA y trazabilidad.",
+      "El backoffice es un panel en Filament 5 sobre Laravel, donde el equipo opera con permisos por rol. La mensajería viene próximamente: Next-IA todavía no envía ni recibe mensajes de clientes: la conexión con WhatsApp Business y el correo se construye por proyecto, y los avisos entrantes de WhatsApp tendrán que traer una firma válida para aceptarse.",
     palabrasClave: [
       "omnicanal",
       "mensajeria",

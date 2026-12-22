@@ -60,7 +60,7 @@ export const COMPARATIVA: FilaComparativa[] = [
     antes:
       "Los controles que existen y los que no, con autorización previa para revisar.",
     despues:
-      "Aislamiento por empresa, cifrado en reposo y en tránsito, blind indexing y bitácora de auditoría.",
+      "Los controles que se acuerden según tus datos: aislamiento, cifrado y registro de auditoría.",
     medicion:
       "En el Audit: se documenta el control actual. Toda revisión de seguridad requiere autorización previa y por escrito.",
     etapa: "Audit",
@@ -70,7 +70,7 @@ export const COMPARATIVA: FilaComparativa[] = [
     antes:
       "El historial suele ser parcial: qué pasó y quién lo hizo se reconstruye a mano.",
     despues:
-      "Cada acción queda con autor, hora, contenido y resultado, y se puede reconstruir.",
+      "Las acciones que se acuerden quedan registradas y se pueden reconstruir.",
     medicion:
       "En el Transform: se cuenta cuántas acciones del proceso quedan registradas contra cuántas quedaban antes.",
     etapa: "Transform",
@@ -100,7 +100,7 @@ export const COMPARATIVA: FilaComparativa[] = [
     antes:
       "Cada sistema se integra a mano, con archivos exportados y copiados.",
     despues:
-      "MCP, APIs REST y CLI bajo el mismo control de permisos y el mismo aislamiento multi-tenant.",
+      "Las integraciones que tu proceso necesite, por proyecto. Próximamente: MCP, APIs REST y CLI.",
     medicion:
       "En el Transform: se cuentan las integraciones que quedaron resueltas por API contra las que siguen siendo manuales.",
     etapa: "Transform",

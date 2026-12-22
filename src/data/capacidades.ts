@@ -23,27 +23,27 @@ export const IA_OPERATIVA: BloqueCapacidad = {
   eyebrow: "IA operativa",
   titulo: "IA que propone. Personas que deciden.",
   resumen:
-    "La IA lee, extrae y propone. No ejecuta ni publica por su cuenta: eso lo firma una persona.",
+    "Es la regla de diseño de lo que construimos: la IA propone y una persona firma. Hoy cada automatización se construye por proyecto; próximamente, como parte de la plataforma.",
   puntos: [
     {
       titulo: "Extracción desde documentos y planillas",
       detalle:
-        "Lee PDFs, planillas y archivos, extrae los campos que importan y los deja estructurados, con la referencia al origen de cada dato.",
+        "Leerá PDFs, planillas y archivos, extraerá los campos que importan y los dejará estructurados, con la referencia al origen de cada dato.",
     },
     {
       titulo: "Propuestas de acción",
       detalle:
-        "Con los datos a la vista, propone qué hacer: responder, corregir, emitir, reenviar, actualizar. La propuesta queda registrada con su fundamento.",
+        "Con los datos a la vista, propondrá qué hacer: responder, corregir, reenviar, actualizar. La propuesta quedará registrada con su fundamento.",
     },
     {
       titulo: "Aprobación humana antes de ejecutar o publicar",
       detalle:
-        "Human-in-the-Loop: nada llega al cliente ni al sistema contable sin que alguien lo apruebe. La aprobación queda en la bitácora con autor, hora y contenido.",
+        "Human-in-the-Loop: nada llega al cliente ni al sistema contable sin que alguien lo apruebe. Qué queda registrado de cada aprobación se define con la empresa antes de automatizar.",
     },
     {
       titulo: "Trazabilidad de lo automatizado",
       detalle:
-        "Se puede reconstruir qué propuso la IA, qué se aprobó y qué se ejecutó. Sin caja negra: la decisión siempre tiene un autor.",
+        "Se podrá reconstruir qué propuso la IA, qué se aprobó y qué se ejecutó. Sin caja negra: la decisión siempre tendrá un autor.",
     },
   ],
   limite:
@@ -54,66 +54,66 @@ export const IA_OPERATIVA: BloqueCapacidad = {
 export const FACTURACION: BloqueCapacidad = {
   id: "facturacion",
   eyebrow: "Facturación y cobros",
-  titulo: "DTE, cobros y el F29 que se entiende.",
+  titulo: "Próximamente: DTE, cobros y el F29 que se entiende.",
   resumen:
-    "Facturación electrónica chilena, cobro por pasarelas y pre-cálculo tributario mensual, todo en el mismo lugar y con la misma trazabilidad.",
+    "Hoy Next-IA no emite documentos, no procesa cobros y no calcula el F29. Mientras tanto, las boletas y facturas se emiten en el SII o en el sistema de facturación que ya usas.",
   puntos: [
     {
       titulo: "Facturación electrónica SII (DTE)",
       detalle:
-        "Emisión de documentos electrónicos con folios y timbres, control de estados y respaldo de lo emitido. El núcleo calcula RUT, IVA, tipos de DTE y cuadratura de totales.",
+        "Next-IA emitirá boletas y facturas electrónicas. La función está en desarrollo y todavía no está disponible.",
     },
     {
       titulo: "Cobros con pasarelas chilenas",
       detalle:
-        "Webpay, Flow, Khipu y Mercado Pago: generar el cobro, recibir la notificación, conciliar y dar por pagado. Las notificaciones entrantes se validan por firma.",
+        "Generar el cobro, recibir la notificación y dar por pagado. Hoy, conectar un medio de pago como Flow o Webpay se cotiza como integración a medida.",
     },
     {
       titulo: "Conciliación",
       detalle:
-        "Cruzar lo cobrado con lo facturado y con lo que dice el banco, para que la diferencia se vea antes de que llegue el mes.",
+        "Cruzará lo cobrado con lo facturado y con lo que dice el banco, para que la diferencia se vea antes de que llegue el mes.",
     },
     {
       titulo: "Pre-cálculo tributario mensual",
       detalle:
-        "Proyección de IVA y pre-cálculo del F29 para revisar antes de declarar. Es una ayuda de trabajo: la declaración la hace la persona a cargo.",
+        "Proyección de IVA y pre-cálculo del F29 para revisar antes de declarar. Será una ayuda de trabajo: la declaración la hace la persona a cargo.",
     },
   ],
   limite:
-    "El pre-cálculo del F29 no declara nada por vos. Es una hoja de trabajo revisable, con la trazabilidad de cómo se calculó cada cifra.",
+    "El pre-cálculo del F29 no declarará nada por ti. Será una hoja de trabajo revisable, con la trazabilidad de cómo se calculó cada cifra.",
   acento: "energia",
 };
 
 export const OMNICANAL: BloqueCapacidad = {
   id: "omnicanal",
   eyebrow: "Mensajería omnicanal",
-  titulo: "Un solo hilo de conversación, por donde venga.",
+  titulo: "Próximamente: un solo hilo de conversación, por donde venga.",
   resumen:
-    "`hefesto-hermes` conversa con tus clientes por WhatsApp y con tu equipo por correo, sin perder el hilo ni el origen del mensaje.",
+    "Hoy Next-IA no envía ni recibe mensajes de clientes. La conexión con WhatsApp Business y el correo se construye por proyecto.",
   puntos: [
     {
       titulo: "WhatsApp Business Cloud API",
       detalle:
-        "Plantillas, ventanas de atención y estados de conversación. Las respuestas del cliente vuelven al mismo proceso que las del backoffice.",
+        "Plantillas, ventanas de atención y estados de conversación. Las respuestas del cliente volverán al mismo proceso que las del backoffice.",
     },
     {
       titulo: "Correo transaccional",
       detalle:
-        "Avisos, comprobantes y recordatorios con la misma marca y el mismo control de permisos que el resto del sistema.",
+        "Avisos, comprobantes y recordatorios, que saldrán con tu marca y con el mismo control de permisos que el resto del sistema.",
     },
     {
       titulo: "Webhooks firmados",
       detalle:
-        "Todo lo que entra por webhook se valida por firma antes de interpretarse. Un payload sin firma válida se rechaza y queda registrado.",
+        "Todo lo que entre por webhook se validará por firma antes de interpretarse. Un mensaje sin firma válida se rechazará.",
     },
     {
       titulo: "Bitácora por WhatsApp en el Intake",
       detalle:
-        "El levantamiento de procesos se conversa: la evidencia queda junto al proceso, con fecha y autor, en vez de en un chat perdido.",
+        "El levantamiento de procesos se podrá conversar por WhatsApp: la evidencia quedará junto al proceso, en vez de en un chat perdido.",
     },
   ],
   limite:
-    "El webhook de n8n lo define el servidor, no la landing. La URL se configura en el despliegue y nunca la elige el visitante.",
+    "Ninguna conexión se activa sola: cada canal se acuerda contigo y se cotiza dentro del proyecto.",
   acento: "ia",
 };
 
@@ -153,33 +153,33 @@ export const CORREO_CORPORATIVO: BloqueCapacidad = {
 export const CONECTIVIDAD: BloqueCapacidad = {
   id: "conectividad",
   eyebrow: "Conectividad abierta",
-  titulo: "MCP, REST y CLI: tres puertas, un mismo permiso.",
+  titulo: "Próximamente: MCP, REST y CLI. Tres puertas, un mismo permiso.",
   resumen:
-    "La plataforma se abre hacia afuera sin abrirse en canal: las tres superficies de integración comparten el mismo control de permisos y el mismo aislamiento por empresa.",
+    "Hoy Next-IA no ofrece servidores MCP, una API para clientes ni una CLI. Si tu proceso necesita conversar con otro sistema, la integración se evalúa y se cotiza dentro del proyecto.",
   puntos: [
     {
       titulo: "Servidores MCP",
       detalle:
-        "El modelo y los datos de la empresa como herramientas que un asistente puede consultar y sobre las que puede proponer acciones, siempre con aprobación humana.",
+        "Los datos de la empresa como herramientas que un asistente podrá consultar y sobre las que podrá proponer acciones, siempre con aprobación humana.",
     },
     {
       titulo: "APIs REST",
       detalle:
-        "Recursos versionados, autenticación explícita y límites por empresa. La API es el contrato, no un efecto del panel.",
+        "Recursos versionados, autenticación explícita y límites por empresa. La API será el contrato, no un efecto del panel.",
     },
     {
       titulo: "CLI",
       detalle:
-        "La misma operación desde la terminal, para quien trabaja con las manos en la consola. Comparte la lógica de permisos con la API.",
+        "La misma operación desde la terminal, para quien trabaja con las manos en la consola. Compartirá la lógica de permisos con la API.",
     },
     {
       titulo: "Un solo control de permisos",
       detalle:
-        "Un permiso es un permiso en las tres puertas. No hay un camino alterno que esquive el aislamiento multi-tenant.",
+        "La regla ya está definida: cualquier puerta que se abra usará el mismo control de permisos que el panel.",
     },
   ],
   limite:
-    "Abrir una superficie de integración abre superficie de ataque: por eso las tres comparten el mismo control, no tres controles distintos.",
+    "Abrir una superficie de integración abre superficie de ataque: por eso las tres compartirán el mismo control, no tres controles distintos.",
   acento: "ia",
 };
 
@@ -188,41 +188,41 @@ export const SEGURIDAD: BloqueCapacidad = {
   eyebrow: "Seguridad y privacidad",
   titulo: "Ley 21.719 aplicada, no citada.",
   resumen:
-    "Aislamiento real por empresa, cifrado en reposo y en tránsito, y trazabilidad de cada acceso a datos personales.",
+    "Hoy: pedimos solo lo necesario, registramos tu consentimiento y el panel está en una red privada, con permisos por rol. Próximamente, lo que sigue; en cada proyecto se define según tus datos.",
   puntos: [
     {
       titulo: "Aislamiento por empresa en PostgreSQL",
       detalle:
-        "`FORCE ROW LEVEL SECURITY`: la base impone la separación, no la aplicación. Un error de consulta no cruza clientes.",
+        "Próximamente: la base impondrá la separación, no la aplicación, para que un error de consulta no cruce clientes.",
     },
     {
-      titulo: "Hashing Argon2id y cifrado AES-256-GCM",
+      titulo: "Cifrado de datos sensibles",
       detalle:
-        "Contraseñas con Argon2id y datos sensibles con AES-256-GCM, con rotación de claves prevista desde el diseño.",
+        "Hoy las notas de seguimiento de cada postulación se guardan cifradas. Próximamente, el resto de los datos sensibles, con rotación de claves.",
     },
     {
-      titulo: "Blind indexing",
+      titulo: "Búsqueda sobre datos cifrados",
       detalle:
-        "Búsqueda sobre datos cifrados mediante índice ciego versionado: se puede encontrar un registro sin exponerlo en claro.",
+        "Próximamente: se podrá encontrar un registro sin exponerlo en claro.",
     },
     {
       titulo: "Trazabilidad y auditoría",
       detalle:
-        "Quién pidió qué, cuándo y con qué resultado. La bitácora es la base para responder por una solicitud de acceso.",
+        "Próximamente: quién pidió qué, cuándo y con qué resultado, para poder responder por una solicitud de acceso.",
     },
     {
-      titulo: "Respaldos y agilidad criptográfica",
+      titulo: "Respaldos y criptografía",
       detalle:
-        "Respaldos probados y recuperación ensayada, más una transición preparada hacia criptografía post-cuántica cuando el estándar lo exija.",
+        "Próximamente: respaldos con recuperación comprobada y una transición hacia criptografía post-cuántica cuando el estándar lo exija.",
     },
     {
       titulo: "Minimización y base de licitud",
       detalle:
-        "Se recoge lo necesario y se explica para qué. Antes de mandar datos a un servicio externo se pseudonimizan, no se copian tal cual.",
+        "Hoy se recoge lo necesario y se explica para qué. En cada proyecto, los datos que vayan a un servicio externo se pseudonimizarán antes de salir.",
     },
   ],
   limite:
-    "Cumplir la ley no es un sello: es un proceso. El panel y la trazabilidad permiten demostrarlo, pero la responsabilidad de la base de licitud es de la empresa.",
+    "Cumplir la ley no es un sello: es un proceso. La trazabilidad ayudará a demostrarlo, pero la responsabilidad de la base de licitud es de la empresa.",
   acento: "energia",
 };
 
