@@ -24,7 +24,7 @@ export const CICLO: EtapaCiclo[] = [
     pasos: [
       "Captura guiada de los procesos: quién hace qué, con qué planilla y en qué orden.",
       "Ingesta de Excel, CSV y PDF para reconstruir esquemas y catálogos existentes.",
-      "Bitácora por WhatsApp: las respuestas del equipo quedan versionadas junto al proceso.",
+      "Registro de las respuestas del equipo junto al proceso; por WhatsApp, próximamente.",
       "Salida: especificaciones y esquemas de datos, revisados con el cliente antes de seguir.",
     ],
     garantia:
